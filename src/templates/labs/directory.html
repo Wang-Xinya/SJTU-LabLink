@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<p class="eyebrow">科研团队</p><h1>{{ title }}</h1>
+<div class="directory">
+  <nav class="paper departments" aria-label="按学院筛选">
+    <h2>学院</h2>
+    <div class="department-links">
+      <a href="{{ request.path }}" {% if not department %}aria-current="page"{% endif %}>全部学院</a>
+      {% for name in departments %}
+        <a href="{% querystring department=name page=None %}" {% if department == name %}aria-current="page"{% endif %}>{{ name }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+  <div class="directory-results">
+<p class="muted">{{ department|default:"全部学院" }} · 共 {{ paginator.count }} {% if kind == "advisor" %}位导师{% else %}个实验室{% endif %}</p>
+<div class="cards">
+{% for item in object_list %}
+<article class="paper card">
+  <p class="eyebrow">{{ item.department }}</p>
+  <h2>{% if kind == "advisor" %}<a href="{% url 'advisor_detail' item.pk %}">{{ item.name }}</a>{% else %}<a href="{% url 'lab_detail' item.pk %}">{{ item.name }}</a>{% endif %}</h2>
+  <p>{{ item.direction }}</p>
+  {% if item.title %}<p class="muted">{{ item.title }}</p>{% endif %}
+</article>
+{% empty %}<p class="empty">{% if department %}该学院暂无公开资料。<a href="{{ request.path }}">查看全部学院</a>{% else %}暂无公开资料。{% endif %}</p>{% endfor %}
+</div>
+{% include "pagination.html" %}
+  </div>
+</div>
+{% endblock %}

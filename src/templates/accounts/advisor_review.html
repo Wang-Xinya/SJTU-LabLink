@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}审核导师注册{% endblock %}
+{% block content %}
+<section class="narrow">
+  <p class="eyebrow"><a href="{% url 'advisor_registrations' %}">导师注册审核</a></p><h1>{{ entry.username }}</h1>
+  <p class="badge">{{ entry.get_status_display }}</p>
+  <section class="paper registration-review">
+    <h2>导师主页</h2>
+    <dl>
+      <dt>姓名与职称</dt><dd>{{ entry.profile_data.name }}{% if entry.profile_data.title %} · {{ entry.profile_data.title }}{% endif %}</dd>
+      <dt>院系与研究方向</dt><dd>{{ entry.profile_data.department }} · {{ entry.profile_data.direction }}</dd>
+      <dt>公开联系邮箱</dt><dd>{{ entry.profile_data.public_email|default:"—" }}</dd>
+      <dt>简介</dt><dd>{{ entry.profile_data.bio|linebreaksbr }}</dd>
+    </dl>
+    <h2>所属实验室</h2>
+    {% if entry.new_lab_data %}
+      <p>新建实验室 · {{ entry.new_lab_data.name }}</p>
+      <dl>
+        <dt>院系与研究方向</dt><dd>{{ entry.new_lab_data.department }} · {{ entry.new_lab_data.direction }}</dd>
+        <dt>公开联系邮箱</dt><dd>{{ entry.new_lab_data.public_email|default:"—" }}</dd>
+        <dt>实验室简介</dt><dd>{{ entry.new_lab_data.description|linebreaksbr }}</dd>
+      </dl>
+    {% else %}
+      <p>关联现有实验室 · {{ entry.lab }}</p>
+      <p>{{ entry.lab.direction }}</p>
+    {% endif %}
+  </section>
+  {% if entry.status == "pending" %}
+  <form class="paper form" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <p class="muted">批准后将创建可登录的导师账号，并公开主页资料。</p>
+    <button class="button" type="submit">确认审核结果</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

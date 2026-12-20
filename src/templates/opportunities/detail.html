@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ object.title }}{% endblock %}
+{% block content %}
+<p class="eyebrow">{% if preview %}导师工作台 / 私有预览{% else %}<a href="{% url 'opportunity_list' %}">招生公告</a>{% endif %}</p>
+<h1>{{ object.title }}</h1>
+<div class="actions"><span class="badge">{% if preview %}{{ object.get_status_display }}{% elif object.is_open %}招生中{% else %}未开放{% endif %}</span>
+{% with author=object.owner.advisor_profile %}{% if author %}<strong><a href="{% url 'advisor_detail' author.pk %}">{{ author.name }}</a></strong>{% endif %}{% endwith %}
+<a class="muted" href="{% url 'lab_detail' object.lab_id %}">{{ object.lab.name }}</a></div>
+<dl class="facts paper">
+  <div><dt>研究方向</dt><dd>{{ object.direction }}</dd></div>
+  <div><dt>招生名额</dt><dd>{{ object.slots }} 人</dd></div>
+  <div><dt>截止时间（北京时间）</dt><dd>{{ object.deadline|date:"Y-m-d H:i" }}</dd></div>
+</dl>
+<section class="paper detail"><h2>公告说明与招募要求</h2><p class="prose">{{ object.requirements|linebreaksbr }}</p></section>
+{% if preview %}
+<div class="actions section-title">
+<a href="{% url 'workspace' %}">返回工作台</a>
+<a href="{% url 'opportunity_delete' object.pk %}">删除公告</a>
+{% if object.status != "archived" %}<a class="button secondary" href="{% url 'opportunity_edit' object.pk %}">编辑</a>{% endif %}
+{% if object.status == "draft" or object.status == "closed" %}
+<form method="post" action="{% url 'opportunity_transition' object.pk 'publish' %}">{% csrf_token %}<button class="button" type="submit">发布公告</button></form>
+{% elif object.status == "published" %}
+<form method="post" action="{% url 'opportunity_transition' object.pk 'close' %}">{% csrf_token %}<button class="button secondary" type="submit">关闭招生</button></form>
+{% endif %}
+</div>
+{% endif %}
+{% endblock %}

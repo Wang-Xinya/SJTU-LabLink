@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>{{ title }}</h1>
+  {% if description %}<p class="muted">{{ description }}</p>{% endif %}
+  {% if review_item %}
+    <details class="paper"><summary>查看公告正文</summary><p>{{ review_item.lab.name }} · {{ review_item.direction }}</p><div class="prose">{{ review_item.requirements|linebreaksbr }}</div></details>
+  {% endif %}
+  <form class="paper form" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button class="button" type="submit">{{ submit_label }}</button>
+  </form>
+</section>
+{% endblock %}

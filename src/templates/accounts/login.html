@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}登录{% endblock %}
+{% block content %}
+<section class="narrow">
+  <p class="eyebrow">账户</p><h1>登录 LabLink</h1>
+  {% if limited %}<p class="notice" role="alert">登录尝试过多，请稍后重试。</p>{% endif %}
+  <form class="paper form" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="button" type="submit">登录</button>
+  </form>
+  <p class="muted">还没有账号？ <a href="{% url 'register' %}">注册账号</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}首页{% endblock %} · SJTU LabLink</title>
+  <link rel="stylesheet" href="{% static 'site.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top"><div class="wrap masthead">
+    <a class="brand" href="{% url 'home' %}"><span class="mark" aria-hidden="true">L</span><span>SJTU LabLink</span></a>
+    <nav aria-label="主导航">
+      <a href="{% url 'opportunity_list' %}">招生公告</a>
+      <a href="{% url 'advisor_list' %}">导师</a>
+      <a href="{% url 'lab_list' %}">实验室</a>
+    </nav>
+    <div class="account">
+    {% if user.is_authenticated %}
+      <span class="current-user" aria-label="当前登录用户名">{{ user.get_username }}</span>
+      {% if user.is_platform_admin %}
+        <a href="{% url 'account_list' %}">平台管理</a>
+      {% elif user.role == 'advisor' %}
+        <a href="{% url 'workspace' %}">导师工作台</a>
+      {% endif %}
+      <a href="{% url 'password_change' %}">改密</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button small secondary" type="submit">退出</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">登录</a>
+      <a class="button small" href="{% url 'register' %}">注册</a>
+    {% endif %}
+    </div>
+  </div></header>
+  <main class="wrap" id="main">
+    {% for message in messages %}<div class="notice" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="foot"><div class="wrap"><strong>SJTU LabLink</strong><span>本科生科研实验室双选与导师匹配平台 · 课程项目</span></div></footer>
+</body>
+</html>

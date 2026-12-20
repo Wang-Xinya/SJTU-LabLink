@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}注册账号{% endblock %}
+{% block content %}
+<section class="narrow">
+  <p class="eyebrow">账号</p>
+  <h1>{% if advisor %}注册导师账号{% else %}注册学生账号{% endif %}</h1>
+  <nav class="actions register-options" aria-label="注册类型">
+    <a href="{% url 'register' %}" {% if not advisor %}aria-current="page"{% endif %}>学生注册</a>
+    <a href="{% url 'register_advisor' %}" {% if advisor %}aria-current="page"{% endif %}>导师注册</a>
+  </nav>
+  {% if submitted %}<div class="success-notice" role="status">导师注册申请已成功提交，等待管理员审核。审核通过后即可登录。</div>{% endif %}
+  {% if advisor %}<p class="muted">请填写将公开展示的导师资料，再关联现有实验室或提交新建资料。管理员审核通过后即可登录。</p>{% endif %}
+  <form class="paper form" method="post" {% if advisor %}novalidate{% endif %}>
+    {% csrf_token %}
+    {{ form.as_div }}
+    {% if advisor %}
+    <fieldset><legend>导师主页</legend>{{ profile_form.as_div }}</fieldset>
+    <fieldset><legend>所属实验室</legend>{{ lab_selection.as_div }}</fieldset>
+    <fieldset id="new-lab"><legend>新实验室资料</legend><p class="muted">选择创建实验室时填写此部分。审核通过后公开。</p>{{ lab_form.as_div }}</fieldset>
+    {% endif %}
+    <button class="button" type="submit">{% if advisor %}提交审核{% else %}注册{% endif %}</button>
+  </form>
+  <p class="muted">已有账号？ <a href="{% url 'login' %}">登录</a></p>
+</section>
+{% if advisor %}<script src="{% static 'advisor-registration.js' %}" defer></script>{% endif %}
+{% endblock %}

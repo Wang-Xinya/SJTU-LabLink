@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ object.name }}{% endblock %}
+{% block content %}
+<p class="eyebrow">{% if kind == "lab" %}实验室主页{% else %}导师主页{% endif %}</p>
+<h1>{{ object.name }}</h1>
+<p class="lede">{{ object.department }}{% if object.title %} · {{ object.title }}{% endif %}</p>
+<section class="paper detail">
+<h2>研究方向</h2><p>{{ object.direction }}</p>
+<h2>简介</h2><p class="prose">{% if kind == "lab" %}{{ object.description|linebreaksbr }}{% else %}{{ object.bio|linebreaksbr }}{% endif %}</p>
+{% if object.public_email %}<h2>公开联系方式</h2><p>{{ object.public_email }}</p>{% endif %}
+{% if lab %}<p><a href="{% url 'lab_detail' lab.pk %}">{{ lab.name }} →</a></p>{% endif %}
+{% if kind == "lab" %}
+<h2>所属导师</h2>
+<ul>{% for advisor in advisors %}<li><a href="{% url 'advisor_detail' advisor.pk %}">{{ advisor.name }}</a></li>{% empty %}<li>暂无公开导师资料。</li>{% endfor %}</ul>
+{% endif %}
+</section>
+<h2 class="section-title">招生公告</h2>
+<div class="cards">{% for item in announcements %}{% include "opportunities/card.html" %}{% empty %}<p class="empty">暂无公开公告。</p>{% endfor %}</div>
+{% endblock %}

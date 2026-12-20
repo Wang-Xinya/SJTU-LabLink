@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}账号管理{% endblock %}
+{% block content %}
+<p class="eyebrow">平台管理</p><h1>账号管理</h1>
+{% include "accounts/nav.html" %}
+<form class="filters paper" method="get"><div><label for="user-q">用户名</label><input id="user-q" name="q" maxlength="150" value="{{ q }}"></div><button class="button" type="submit">搜索</button></form>
+<div class="table-wrap"><table><thead><tr><th scope="col">用户名</th><th scope="col">角色</th><th scope="col">账号状态</th><th scope="col">操作</th></tr></thead><tbody>
+{% for account in page_obj %}
+<tr><td>{{ account.username }}</td><td>{% if account.is_platform_admin or account.is_superuser %}平台管理员{% else %}{{ account.get_role_display }}{% endif %}</td><td>{{ account.is_active|yesno:"启用,停用" }}</td><td>{% if account.role != "admin" and not account.is_superuser and not account.is_staff %}<a href="{% url 'account_edit' account.pk %}">编辑</a>{% else %}—{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4">没有匹配的账号。</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "pagination.html" %}
+{% endblock %}

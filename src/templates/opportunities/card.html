@@ -1,0 +1,6 @@
+<article class="paper card">
+  <div class="heading-row"><p class="eyebrow">{{ item.direction }}</p><span class="badge">{% if item.is_open %}招生中{% else %}未开放{% endif %}</span></div>
+  <h3><a href="{% url 'opportunity_detail' item.pk %}">{{ item.title }}</a></h3>
+  <p class="byline"><strong><a href="{% url 'advisor_detail' item.owner.advisor_profile.pk %}">{{ item.owner.advisor_profile.name }}</a></strong><span class="muted">{{ item.lab.name }}</span></p>
+  <p class="muted">名额 {{ item.slots }} 人 · 截止 {{ item.deadline|date:"Y-m-d H:i" }}</p>
+</article>

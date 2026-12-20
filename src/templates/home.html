@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">本科生科研机会</p>
+  <h1>SJTU-Lablink<br>本科生实验室双选平台</h1>
+  <p class="lede">浏览上海交通大学导师、实验室与招生公告。按研究方向了解团队和正在开放的科研机会。</p>
+  <div class="actions"><a class="button" href="{% url 'opportunity_list' %}">浏览招生公告 <span aria-hidden="true">↗</span></a><a class="button secondary" href="{% url 'lab_list' %}">查看实验室</a></div>
+</section>
+<section aria-labelledby="recent">
+  <div class="heading-row"><div><p class="eyebrow">招募信息</p><h2 id="recent">正在招生</h2></div><a href="{% url 'opportunity_list' %}">全部公告 →</a></div>
+  <div class="cards">
+    {% for item in announcements %}{% include "opportunities/card.html" %}{% empty %}<p class="empty">目前暂无正在招生的公告。</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

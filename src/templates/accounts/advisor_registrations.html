@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}导师注册审核{% endblock %}
+{% block content %}
+<p class="eyebrow">平台管理</p><h1>导师注册审核</h1>
+<p class="notice" role="status">当前待审核申请：<strong>{{ pending_count }}</strong> 条。列表直接读取数据库中的申请记录。</p>
+{% include "accounts/nav.html" %}
+<div class="table-wrap"><table><thead><tr><th scope="col">用户名</th><th scope="col">导师姓名</th><th scope="col">实验室</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody>
+{% for entry in page_obj %}
+<tr><td>{{ entry.username }}</td><td>{{ entry.profile_data.name }}</td><td>{% if entry.lab_id %}{{ entry.lab.name }}{% else %}{{ entry.new_lab_data.name }}（申请新建）{% endif %}</td><td>{{ entry.get_status_display }}</td><td><a href="{% url 'advisor_review' entry.pk %}">{% if entry.status == "pending" %}查看并审核{% else %}查看{% endif %}</a></td></tr>
+{% empty %}<tr><td colspan="5">暂无导师注册申请。</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "pagination.html" %}
+{% endblock %}
