@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}申请详情{% endblock %}
+{% block content %}
+<p class="eyebrow"><a href="{% url 'my_applications' %}">我的申请</a> / 申请详情</p>
+<h1>{{ application.opportunity.title }}</h1>
+<div class="actions"><span class="badge">{{ application.get_status_display }}</span><span class="muted">提交时间：{{ application.submitted_at|date:"Y-m-d H:i" }}</span></div>
+<section class="paper detail"><h2>已提交的申请材料</h2>
+{% for answer in application.answers.all %}
+  <div class="answer-item"><h3>{{ answer.field_label_snapshot }}</h3><p>{{ answer.answer_text|default:"（未填写）"|linebreaksbr }}</p></div>
+{% empty %}<p class="muted">暂无申请答案。</p>{% endfor %}
+</section>
+<p class="muted">申请状态由导师后续审核流程更新；如需了解进度，请以平台显示的最新状态为准。</p>
+{% endblock %}

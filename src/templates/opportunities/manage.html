@@ -11,7 +11,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">公告</th><th scope="col">状态</th><th scope="col">截止（北京时间）</th><th scope="col">操作</th></tr></thead><tbody>
 {% for item in page_obj %}
 <tr><td>{{ item.title }}{% if moderator %}<br><strong>{{ item.owner.advisor_profile.name|default:"—" }}</strong><br><span class="muted">{{ item.lab.name }}</span>{% endif %}</td><td>{{ item.get_status_display }}{% if item.status == "published" and not item.is_open %} · 未开放{% endif %}</td><td>{{ item.deadline|date:"Y-m-d H:i" }}</td>
-<td>{% if moderator %}{% if item.status != "archived" %}<a href="{% url 'opportunity_takedown' item.pk %}">查看并下架</a>{% else %}—{% endif %}{% else %}<a href="{% url 'opportunity_preview' item.pk %}">预览与维护</a>{% endif %}</td></tr>
+<td>{% if moderator %}{% if item.status != "archived" %}<a href="{% url 'opportunity_takedown' item.pk %}">查看并下架</a>{% else %}—{% endif %}{% else %}<a href="{% url 'opportunity_preview' item.pk %}">预览与维护</a><br><a href="{% url 'opportunity_form_fields' item.pk %}">配置申请表单</a>{% endif %}</td></tr>
 {% empty %}<tr><td colspan="4">暂无公告。</td></tr>{% endfor %}
 </tbody></table></div>
 {% include "pagination.html" %}

@@ -17,7 +17,7 @@ ALLOWED_HOSTS = [
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "django.contrib.messages", "django.contrib.staticfiles",
-    "accounts", "labs", "opportunities",
+    "accounts", "labs", "opportunities", "applications",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

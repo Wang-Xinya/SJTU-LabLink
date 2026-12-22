@@ -13,6 +13,13 @@
 </dl>
 <section class="paper detail"><h2>公告说明与招募要求</h2><p class="prose">{{ object.requirements|linebreaksbr }}</p></section>
 {% if preview %}
+<section class="paper detail form-summary">
+  <div class="heading-row"><div><h2>申请表单</h2><p class="muted">当前配置 {{ form_fields|length }} 个字段。</p></div>
+    <a class="button secondary" href="{% url 'opportunity_form_fields' object.pk %}">配置申请表单</a>
+  </div>
+  {% if has_application_form %}<ol class="field-preview">{% for field in form_fields %}<li>{{ field.label }} <span class="muted">{{ field.get_field_type_display }}{% if field.required %} · 必填{% else %} · 选填{% endif %}</span></li>{% endfor %}</ol>
+  {% else %}<p class="muted">尚未配置申请字段。发布前请完成表单配置。</p>{% endif %}
+</section>
 <div class="actions section-title">
 <a href="{% url 'workspace' %}">返回工作台</a>
 <a href="{% url 'opportunity_delete' object.pk %}">删除公告</a>
@@ -23,5 +30,28 @@
 <form method="post" action="{% url 'opportunity_transition' object.pk 'close' %}">{% csrf_token %}<button class="button secondary" type="submit">关闭招生</button></form>
 {% endif %}
 </div>
+{% else %}
+<section class="paper application-entry">
+  {% if object.is_open %}
+    {% if has_application_form %}
+      {% if user.is_authenticated and user.role == "student" %}
+        {% if existing_application %}
+          <p>你已提交该公告的申请。</p>
+          <a class="button secondary" href="{% url 'application_detail' existing_application.pk %}">查看我的申请</a>
+        {% else %}
+          <p>请根据导师设置的申请表单填写材料。提交后，申请材料仅对你本人及有权限的相关人员开放。</p>
+          <a class="button" href="{% url 'apply_to_opportunity' object.pk %}">立即申请</a>
+        {% endif %}
+      {% elif not user.is_authenticated %}
+        <p>登录学生账号后即可填写申请表单。</p>
+        <a class="button" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">登录后申请</a>
+      {% endif %}
+    {% else %}
+      <p class="muted">导师尚未配置申请表单，暂时无法提交申请。</p>
+    {% endif %}
+  {% else %}
+    <p class="muted">该公告目前不接受新申请。</p>
+  {% endif %}
+</section>
 {% endif %}
 {% endblock %}

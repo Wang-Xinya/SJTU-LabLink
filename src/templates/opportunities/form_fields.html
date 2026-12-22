@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}申请表单配置{% endblock %}
+{% block content %}
+<p class="eyebrow"><a href="{% url 'opportunity_preview' item.pk %}">返回公告</a> / 导师工作台</p>
+<div class="heading-row"><div><h1>申请表单配置</h1><p class="muted">{{ item.title }}</p></div>
+{% if can_edit %}<a class="button" href="{% url 'opportunity_form_field_create' item.pk %}">添加字段</a>{% endif %}</div>
+{% if can_edit %}
+<p class="muted">可配置最多 20 个字段。显示顺序越小越靠前；单选题每行填写一个选项。公告发布期间表单会锁定，关闭招生后可再次调整。</p>
+{% else %}
+<p class="notice">该公告当前为“{{ item.get_status_display }}”状态，申请表单只读。请先关闭招生后再修改。</p>
+{% endif %}
+<div class="field-list">
+{% for field in fields %}
+  <article class="paper field-item">
+    <div class="heading-row"><div><p class="eyebrow">第 {{ forloop.counter }} 项 · 顺序 {{ field.position }}</p><h2>{{ field.label }}</h2></div><span class="badge">{{ field.get_field_type_display }} · {% if field.required %}必填{% else %}选填{% endif %}</span></div>
+    {% if field.field_type == "single_choice" %}<ul class="option-list">{% for option in field.options %}<li>{{ option }}</li>{% endfor %}</ul>{% endif %}
+    {% if can_edit %}<div class="actions"><a href="{% url 'opportunity_form_field_edit' item.pk field.pk %}">编辑</a><a href="{% url 'opportunity_form_field_delete' item.pk field.pk %}">删除</a></div>{% endif %}
+  </article>
+{% empty %}
+  <p class="empty">还没有配置申请字段。请至少添加一个字段后再发布公告。</p>
+{% endfor %}
+</div>
+{% endblock %}

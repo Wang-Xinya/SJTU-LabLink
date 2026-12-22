@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}我的申请{% endblock %}
+{% block content %}
+<p class="eyebrow">学生工作台</p><h1>我的申请</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">招生公告</th><th scope="col">导师/实验室</th><th scope="col">提交时间</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody>
+{% for item in page_obj %}
+<tr><td>{{ item.opportunity.title }}</td><td>{{ item.opportunity.owner.advisor_profile.name|default:"—" }}<br><span class="muted">{{ item.opportunity.lab.name }}</span></td><td>{{ item.submitted_at|date:"Y-m-d H:i" }}</td><td>{{ item.get_status_display }}</td><td><a href="{% url 'application_detail' item.pk %}">查看申请</a></td></tr>
+{% empty %}<tr><td colspan="5">你还没有提交申请。</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "pagination.html" %}
+{% endblock %}

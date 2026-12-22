@@ -14,7 +14,8 @@ from accounts.access import advisor_required, platform_admin_required
 from accounts.models import AuditEvent, User
 from labs.models import AdvisorProfile, Lab
 from .forms import OpportunityForm, SearchForm, TakedownForm
-from .models import Opportunity
+from .form_field_forms import FormFieldForm
+from .models import FormField, Opportunity
 
 
 class HomeView(TemplateView):
@@ -55,6 +56,22 @@ class OpportunityDetail(DetailView):
     template_name = "opportunities/detail.html"
     queryset = Opportunity.objects.public().with_byline()
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        form_fields = self.object.form_fields.all()
+        context["form_fields"] = form_fields
+        context["has_application_form"] = form_fields.exists()
+        context["existing_application"] = None
+        user = self.request.user
+        if user.is_authenticated and user.is_active and user.role == User.Role.STUDENT:
+            from applications.models import Application
+            context["existing_application"] = Application.objects.filter(
+                student=user,
+                opportunity=self.object,
+                status__in=Application.ACTIVE_STATUSES,
+            ).first()
+        return context
+
 
 def locked_advisor(request):
     user = User.objects.select_for_update().get(pk=request.user.pk)
@@ -76,7 +93,96 @@ def workspace(request):
 @advisor_required
 def preview(request, pk):
     item = get_object_or_404(Opportunity.objects.filter(owner=request.user).with_byline(), pk=pk)
-    return render(request, "opportunities/detail.html", {"object": item, "preview": True})
+    form_fields = item.form_fields.all()
+    return render(request, "opportunities/detail.html", {
+        "object": item, "preview": True, "form_fields": form_fields,
+        "has_application_form": form_fields.exists(),
+    })
+
+
+@require_safe
+@advisor_required
+def form_field_list(request, pk):
+    item = get_object_or_404(Opportunity.objects.filter(owner=request.user), pk=pk)
+    fields = item.form_fields.all()
+    return render(request, "opportunities/form_fields.html", {
+        "item": item,
+        "fields": fields,
+        "can_edit": item.status in [Opportunity.Status.DRAFT, Opportunity.Status.CLOSED],
+    })
+
+
+@require_http_methods(["GET", "POST"])
+@advisor_required
+def form_field_create(request, pk):
+    is_post = request.method == "POST"
+    with transaction.atomic() if is_post else nullcontext():
+        owner = locked_advisor(request) if is_post else request.user
+        items = Opportunity.objects.select_for_update() if is_post else Opportunity.objects
+        item = get_object_or_404(items.filter(owner=owner), pk=pk)
+        if item.status not in [Opportunity.Status.DRAFT, Opportunity.Status.CLOSED]:
+            messages.error(request, "公告发布期间不能修改申请表单。请先关闭招生。")
+            return redirect("opportunity_form_fields", pk=item.pk)
+        if item.form_fields.count() >= 20:
+            messages.error(request, "每条公告最多配置 20 个申请字段。")
+            return redirect("opportunity_form_fields", pk=item.pk)
+        form = FormFieldForm(request.POST or None, initial={"position": item.form_fields.count()})
+        if is_post and form.is_valid():
+            field = form.save(commit=False)
+            field.opportunity = item
+            field.save()
+            messages.success(request, "申请字段已添加。")
+            return redirect("opportunity_form_fields", pk=item.pk)
+    return render(request, "form.html", {
+        "form": form, "title": f"添加申请字段 · {item.title}", "submit_label": "添加字段",
+        "description": "字段类型和选项会在学生打开申请页面时由服务器动态生成。",
+    })
+
+
+@require_http_methods(["GET", "POST"])
+@advisor_required
+def form_field_edit(request, pk, field_pk):
+    is_post = request.method == "POST"
+    with transaction.atomic() if is_post else nullcontext():
+        owner = locked_advisor(request) if is_post else request.user
+        items = Opportunity.objects.select_for_update() if is_post else Opportunity.objects
+        item = get_object_or_404(items.filter(owner=owner), pk=pk)
+        if item.status not in [Opportunity.Status.DRAFT, Opportunity.Status.CLOSED]:
+            messages.error(request, "公告发布期间不能修改申请表单。请先关闭招生。")
+            return redirect("opportunity_form_fields", pk=item.pk)
+        fields = FormField.objects.select_for_update() if is_post else FormField.objects
+        field = get_object_or_404(fields.filter(opportunity=item), pk=field_pk)
+        form = FormFieldForm(request.POST or None, instance=field)
+        if is_post and form.is_valid():
+            form.save()
+            messages.success(request, "申请字段已更新。")
+            return redirect("opportunity_form_fields", pk=item.pk)
+    return render(request, "form.html", {
+        "form": form, "title": f"编辑申请字段 · {item.title}", "submit_label": "保存修改",
+    })
+
+
+@require_http_methods(["GET", "POST"])
+@advisor_required
+def form_field_delete(request, pk, field_pk):
+    is_post = request.method == "POST"
+    with transaction.atomic() if is_post else nullcontext():
+        owner = locked_advisor(request) if is_post else request.user
+        items = Opportunity.objects.select_for_update() if is_post else Opportunity.objects
+        item = get_object_or_404(items.filter(owner=owner), pk=pk)
+        if item.status not in [Opportunity.Status.DRAFT, Opportunity.Status.CLOSED]:
+            messages.error(request, "公告发布期间不能修改申请表单。请先关闭招生。")
+            return redirect("opportunity_form_fields", pk=item.pk)
+        fields = FormField.objects.select_for_update() if is_post else FormField.objects
+        field = get_object_or_404(fields.filter(opportunity=item), pk=field_pk)
+        if is_post:
+            if field.answers.exists():
+                messages.error(request, "该字段已有学生提交的答案，不能删除，以免破坏申请记录。")
+                return redirect("opportunity_form_fields", pk=item.pk)
+            field.delete()
+            messages.success(request, "申请字段已删除。")
+            return redirect("opportunity_form_fields", pk=item.pk)
+    return render(request, "opportunities/form_field_delete.html", {"item": item, "field": field})
 
 
 @require_http_methods(["GET", "POST"])
@@ -166,6 +272,9 @@ def delete_opportunity(request, pk):
         owner = locked_advisor(request) if is_post else request.user
         item = get_object_or_404(items.filter(owner=owner), pk=pk)
         if is_post:
+            if item.applications.exists():
+                messages.error(request, "该公告已有学生申请记录，不能删除。你可以关闭招生以停止接收新申请。")
+                return redirect("opportunity_preview", pk=item.pk)
             AuditEvent.objects.create(
                 actor=owner, action=AuditEvent.Action.OPPORTUNITY_DELETED, target=f"opportunity:{pk}",
                 changes={"status": item.status},

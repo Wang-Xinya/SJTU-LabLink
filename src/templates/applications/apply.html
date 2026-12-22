@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}提交申请{% endblock %}
+{% block content %}
+<p class="eyebrow"><a href="{% url 'opportunity_detail' opportunity.pk %}">返回招生公告</a> / 学生申请</p>
+<section class="narrow">
+  <h1>提交申请</h1>
+  <p class="muted">{{ opportunity.title }} · {{ opportunity.lab.name }}</p>
+  <div class="paper detail"><p>请认真填写以下材料。带有“必填”标记的项目必须完成，提交后将保存为申请记录。</p>
+    <form method="post" class="form">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <div class="actions"><button class="button" type="submit">确认提交申请</button><a href="{% url 'opportunity_detail' opportunity.pk %}">返回</a></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

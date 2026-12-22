@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}删除申请字段{% endblock %}
+{% block content %}
+<section class="narrow"><p class="eyebrow">申请表单配置</p><h1>删除字段</h1>
+<div class="paper"><p>确定删除字段“<strong>{{ field.label }}</strong>”吗？</p>
+<p class="muted">如果该字段已经有学生提交答案，系统会阻止删除，以保护已有申请记录。</p>
+<form method="post" class="actions">{% csrf_token %}<button class="button" type="submit">确认删除</button><a href="{% url 'opportunity_form_fields' item.pk %}">取消</a></form></div></section>
+{% endblock %}

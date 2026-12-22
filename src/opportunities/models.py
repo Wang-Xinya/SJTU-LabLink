@@ -61,3 +61,35 @@ class Opportunity(models.Model):
     @classmethod
     def open_condition(cls):
         return models.Q(status=cls.Status.PUBLISHED, deadline__gt=timezone.now())
+
+
+class FormField(models.Model):
+    """A restricted, advisor-configurable question attached to one opportunity."""
+
+    class FieldType(models.TextChoices):
+        TEXT = "text", "单行文本"
+        TEXTAREA = "textarea", "多行文本"
+        SINGLE_CHOICE = "single_choice", "单选题"
+
+    opportunity = models.ForeignKey(Opportunity, on_delete=models.CASCADE, related_name="form_fields")
+    label = models.CharField("字段名称", max_length=120)
+    field_type = models.CharField("字段类型", max_length=20, choices=FieldType.choices)
+    required = models.BooleanField("必填", default=True)
+    options = models.JSONField("选项", default=list, blank=True)
+    position = models.PositiveSmallIntegerField("显示顺序", default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["position", "pk"]
+        indexes = [models.Index(fields=["opportunity", "position"], name="formfield_order_idx")]
+        constraints = [
+            models.CheckConstraint(condition=models.Q(position__gte=0), name="form_field_pos_nonneg"),
+            models.CheckConstraint(
+                condition=models.Q(field_type__in=["text", "textarea", "single_choice"]),
+                name="form_field_valid_type",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.opportunity.title} · {self.label}"
