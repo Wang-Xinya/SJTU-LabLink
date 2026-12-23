@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 
 ACTIVE_APPLICATION_STATUSES = ("draft", "submitted", "under_review", "accepted", "confirmed")
@@ -20,7 +21,8 @@ class Application(models.Model):
         CANCELLED = "cancelled", "已取消"
 
     # These statuses occupy the student's one active application slot for an opportunity.
-    ACTIVE_STATUSES = ("draft", "submitted", "under_review", "accepted", "confirmed")
+    ACTIVE_STATUSES = ACTIVE_APPLICATION_STATUSES
+    OCCUPIED_STATUSES = (Status.ACCEPTED, Status.CONFIRMED)
 
     student = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="applications",
@@ -31,7 +33,18 @@ class Application(models.Model):
         verbose_name="招生公告",
     )
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.SUBMITTED)
-    submitted_at = models.DateTimeField(auto_now_add=True)
+    version = models.PositiveIntegerField(default=1, editable=False)
+    # Multiple NULLs are allowed in a MySQL unique index, so terminal history
+    # never competes for a student's active application or confirmation.
+    active_key = models.GeneratedField(
+        expression=models.Case(models.When(status__in=ACTIVE_APPLICATION_STATUSES, then=models.Value(1))),
+        output_field=models.IntegerField(), db_persist=True, null=True,
+    )
+    confirmed_key = models.GeneratedField(
+        expression=models.Case(models.When(status="confirmed", then=models.Value(1))),
+        output_field=models.IntegerField(), db_persist=True, null=True,
+    )
+    submitted_at = models.DateTimeField(default=timezone.now, null=True, editable=False)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -42,8 +55,11 @@ class Application(models.Model):
         ]
         constraints = [
             models.UniqueConstraint(
-                fields=["student", "opportunity"],
-                condition=models.Q(status__in=ACTIVE_APPLICATION_STATUSES),
+                fields=["student", "confirmed_key"],
+                name="uniq_confirmed_student",
+            ),
+            models.UniqueConstraint(
+                fields=["student", "opportunity", "active_key"],
                 name="uniq_active_student_opp",
             ),
             models.CheckConstraint(
@@ -80,17 +96,26 @@ class ApplicationAnswer(models.Model):
 
 
 class ApplicationEvent(models.Model):
-    """Append-only status history shared with the later review/state-machine task."""
+    """Immutable in the UI. A recipient also makes the event an in-app notice."""
 
     application = models.ForeignKey(Application, on_delete=models.CASCADE, related_name="events")
     actor = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
         related_name="application_events",
     )
-    from_status = models.CharField(max_length=16, blank=True)
-    to_status = models.CharField(max_length=16)
+    recipient = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL,
+        related_name="application_notices",
+    )
+    from_status = models.CharField(max_length=16, blank=True, choices=Application.Status.choices)
+    to_status = models.CharField(max_length=16, choices=Application.Status.choices)
     note = models.CharField(max_length=300, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    @property
+    def slot_delta(self):
+        occupied = Application.OCCUPIED_STATUSES
+        return int(self.to_status in occupied) - int(self.from_status in occupied)
 
     class Meta:
         ordering = ["created_at", "pk"]

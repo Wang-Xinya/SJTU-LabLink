@@ -5,11 +5,19 @@
 <section class="narrow">
   <h1>提交申请</h1>
   <p class="muted">{{ opportunity.title }} · {{ opportunity.lab.name }}</p>
-  <div class="paper detail"><p>请认真填写以下材料。带有“必填”标记的项目必须完成，提交后将保存为申请记录。</p>
+  <div class="paper detail"><p>草稿仅自己可见，不占名额。正式提交前请核对所有必填项，提交后不能编辑材料。</p>
     <form method="post" class="form">
       {% csrf_token %}
+      {% if draft %}
+        <input type="hidden" name="draft_id" value="{{ draft.pk }}">
+        <input type="hidden" name="version" value="{{ draft.version }}">
+      {% endif %}
       {{ form.as_div }}
-      <div class="actions"><button class="button" type="submit">确认提交申请</button><a href="{% url 'opportunity_detail' opportunity.pk %}">返回</a></div>
+      <div class="actions">
+        <button class="button" type="submit" name="action" value="submit">确认提交申请</button>
+        <button class="button secondary" type="submit" name="action" value="save_draft" formnovalidate>保存草稿</button>
+        <a href="{% url 'opportunity_detail' opportunity.pk %}">返回</a>
+      </div>
     </form>
   </div>
 </section>

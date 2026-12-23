@@ -1,6 +1,8 @@
 from django import forms
 from django.utils import timezone
 
+from applications.services import occupied
+
 from .models import Opportunity
 
 
@@ -14,6 +16,14 @@ class OpportunityForm(forms.ModelForm):
     class Meta:
         model = Opportunity
         fields = ("title", "direction", "slots", "requirements", "deadline")
+
+    def clean_slots(self):
+        slots = self.cleaned_data["slots"]
+        if self.instance.pk:
+            used = occupied(self.instance)
+            if slots < used:
+                raise forms.ValidationError(f"已有 {used} 席拟接收或已确认，招生名额不能低于该数。")
+        return slots
 
     def clean_deadline(self):
         deadline = self.cleaned_data["deadline"]

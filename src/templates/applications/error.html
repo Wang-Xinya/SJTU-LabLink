@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}申请操作未完成{% endblock %}
+{% block content %}
+<section class="narrow paper">
+  <h2>申请操作未完成</h2><p role="alert">{{ message }}</p>
+  {% if applying %}<a href="{% url 'opportunity_detail' pk %}">重新查看公告</a>
+  {% else %}<a href="{% url 'application_detail' pk %}">刷新申请详情</a>{% endif %}
+</section>
+{% endblock %}

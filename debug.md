@@ -1,32 +1,31 @@
-# 导师注册修改2调试说明
+# 导师注册调试说明（MySQL 8.4）
 
 ## 1. 确认运行的是当前项目
 
-先停止旧的 Django 进程，再在项目根目录启动：
+在当前项目根目录打开 PowerShell。若已有本项目的开发服务器，请在对应窗口按 Ctrl+C 停止。使用团队服务器时按 [MySQL 配置](docs/mysql.md) 设置连接参数，跳过本地实例启动命令。
 
 ```powershell
-cd D:\\AllHere\\2026_Software_Cource\\for_codex\\SJTU_Lablink
-Get-Process python -ErrorAction SilentlyContinue | Stop-Process
+.\.venv\Scripts\python.exe tools/local_mysql.py
 $env:LABLINK_DEBUG = '1'
-.\\.venv\\Scripts\\python.exe src/manage.py migrate
-.\\.venv\\Scripts\\python.exe src/manage.py runserver 127.0.0.1:8000
+.\.venv\Scripts\python.exe src/manage.py migrate
+.\.venv\Scripts\python.exe src/manage.py runserver 127.0.0.1:8000
 ```
 
 浏览器必须访问 `http://127.0.0.1:8000/`。如果同时运行了其他 Django 项目，可能看到旧页面。
 
-## 2. 确认使用的数据库文件
+## 2. 确认 MySQL 连接
 
 ```powershell
-.\\.venv\\Scripts\\python.exe src/manage.py shell -c "from django.conf import settings; print(settings.DATABASES['default']['NAME'])"
+.\.venv\Scripts\python.exe src/manage.py shell -c "from django.db import connection; c = connection.cursor(); c.execute('SELECT DATABASE(), VERSION(), @@port'); print(connection.vendor, c.fetchone())"
 ```
 
-默认数据库应为项目下的 `src/db.sqlite3`。
+本机课设模式应显示 `mysql`、库名 `lablink`、MySQL 8.4 版本和端口 `13306`。SQLite 已停用。
 
 ## 3. 检查导师申请记录
 
 ```powershell
-.\\.venv\\Scripts\\python.exe src/manage.py showmigrations accounts labs
-.\\.venv\\Scripts\\python.exe src/manage.py shell -c "from accounts.models import AdvisorRegistration; print(list(AdvisorRegistration.objects.values('id','username','status','created_at')))"
+.\.venv\Scripts\python.exe src/manage.py showmigrations accounts labs
+.\.venv\Scripts\python.exe src/manage.py shell -c "from accounts.models import AdvisorRegistration; print(list(AdvisorRegistration.objects.values('id','username','status','created_at')))"
 ```
 
 提交导师注册后，应出现一条 `status='pending'` 的记录。
@@ -34,7 +33,7 @@ $env:LABLINK_DEBUG = '1'
 ## 4. 检查管理员权限
 
 ```powershell
-.\\.venv\\Scripts\\python.exe src/manage.py shell -c "from accounts.models import User; print(list(User.objects.values('username','role','is_active','is_staff','is_superuser')))"
+.\.venv\Scripts\python.exe src/manage.py shell -c "from accounts.models import User; print(list(User.objects.values('username','role','is_active','is_staff','is_superuser')))"
 ```
 
 审核页面要求当前用户启用，并且是超级管理员或 `role='admin'`。页面地址是 `http://127.0.0.1:8000/accounts/advisor-registrations/`，顶部会显示待审核数量。
@@ -47,10 +46,10 @@ $env:LABLINK_DEBUG = '1'
 
 ```powershell
 $env:LABLINK_DEBUG = '1'
-.\\.venv\\Scripts\\python.exe src/manage.py test test --top-level-directory test --noinput
-.\\.venv\\Scripts\\python.exe src/manage.py check
-.\\.venv\\Scripts\\python.exe src/manage.py makemigrations --check --dry-run
+.\.venv\Scripts\python.exe src/manage.py test test --top-level-directory test --noinput
+.\.venv\Scripts\python.exe src/manage.py check
+.\.venv\Scripts\python.exe src/manage.py makemigrations --check --dry-run
 ```
 
-当前项目应通过 26 项测试，并显示 `No changes detected`。
+本次 [MySQL 验收记录](docs/acceptance/README.md) 包含 70 项通过的测试。迁移检查应显示 `No changes detected`。
 

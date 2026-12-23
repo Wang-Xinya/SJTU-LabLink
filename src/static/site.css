@@ -55,3 +55,17 @@ main.wrap{padding-block:40px 72px;min-height:calc(100vh - 155px)}.foot .wrap{jus
 .answer-item p{white-space:normal;margin:0}
 .application-entry{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .application-entry p{margin:0;max-width:70ch}
+
+/* Application review and timeline */
+.application-grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(290px,1fr);gap:20px;align-items:start}
+.workflow .form{margin-top:16px}.workflow .form+.form{border-top:1px solid var(--line);padding-top:18px}
+.workflow .form .button{width:100%}.workflow .muted,.history time,.notices{font-size:.9rem}
+.state-accepted,.state-under_review{background:#fff3d7;border-color:#e9d19f;color:#724508}
+.state-confirmed{background:#e4f4ec;border-color:#b5d6c7;color:#14573c}
+.history{list-style:none;margin:1.2rem 0 0 .32rem;padding:0}
+.history li{position:relative;border-left:2px solid #ddd;padding:0 0 1.15rem 1.2rem}
+.history li:before{content:"";position:absolute;left:-6px;top:.5rem;width:10px;height:10px;border-radius:50%;background:#999}
+.history li:last-child{border-color:transparent;padding-bottom:0}.history li:last-child:before{background:#165e49}
+.history p,.notices p{margin:.4rem 0 0;color:var(--muted)}.history time{color:var(--muted);margin-left:.65rem;white-space:nowrap}
+.notices{padding:14px 18px}.notices summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){.application-grid{display:block}.history time{display:block;margin:0}}

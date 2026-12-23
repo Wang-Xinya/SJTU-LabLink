@@ -8,7 +8,7 @@
 <a class="muted" href="{% url 'lab_detail' object.lab_id %}">{{ object.lab.name }}</a></div>
 <dl class="facts paper">
   <div><dt>研究方向</dt><dd>{{ object.direction }}</dd></div>
-  <div><dt>招生名额</dt><dd>{{ object.slots }} 人</dd></div>
+  <div><dt>招生名额</dt><dd>{{ object.slots }} 人{% if not preview %} · 剩余 {{ remaining }} 席{% endif %}</dd></div>
   <div><dt>截止时间（北京时间）</dt><dd>{{ object.deadline|date:"Y-m-d H:i" }}</dd></div>
 </dl>
 <section class="paper detail"><h2>公告说明与招募要求</h2><p class="prose">{{ object.requirements|linebreaksbr }}</p></section>
@@ -36,8 +36,10 @@
     {% if has_application_form %}
       {% if user.is_authenticated and user.role == "student" %}
         {% if existing_application %}
-          <p>你已提交该公告的申请。</p>
+          <p>你的申请状态为「{{ existing_application.get_status_display }}」。</p>
           <a class="button secondary" href="{% url 'application_detail' existing_application.pk %}">查看我的申请</a>
+        {% elif remaining <= 0 %}
+          <p>名额已满，暂时无法新建申请。</p>
         {% else %}
           <p>请根据导师设置的申请表单填写材料。提交后，申请材料仅对你本人及有权限的相关人员开放。</p>
           <a class="button" href="{% url 'apply_to_opportunity' object.pk %}">立即申请</a>

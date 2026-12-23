@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -40,10 +41,31 @@ TEMPLATES = [{
     ]},
 }]
 WSGI_APPLICATION = "config.wsgi.application"
+local_config = BASE_DIR.parent / ".mysql-local" / "client.json"
+if DEBUG and local_config.is_file() and not any(k.startswith("LABLINK_MYSQL_") for k in os.environ):
+    mysql = json.loads(local_config.read_text(encoding="utf-8"))
+else:
+    mysql = {
+        "NAME": os.getenv("LABLINK_MYSQL_DATABASE", "lablink"),
+        "HOST": os.getenv("LABLINK_MYSQL_HOST", "127.0.0.1"),
+        "PORT": int(os.getenv("LABLINK_MYSQL_PORT", "3306")),
+        "USER": os.getenv("LABLINK_MYSQL_USER", "lablink"),
+        "PASSWORD": os.getenv("LABLINK_MYSQL_PASSWORD"),
+    }
+if not mysql.get("PASSWORD"):
+    raise ImproperlyConfigured("Set LABLINK_MYSQL_PASSWORD or start tools/local_mysql.py in debug mode.")
 DATABASES = {"default": {
-    "ENGINE": "django.db.backends.sqlite3",
-    "NAME": os.getenv("LABLINK_DB_PATH", str(BASE_DIR / "db.sqlite3")),
-    "OPTIONS": {"transaction_mode": "IMMEDIATE"},
+    **mysql,
+    "ENGINE": "django.db.backends.mysql",
+    "OPTIONS": {
+        "charset": "utf8mb4",
+        "isolation_level": "read committed",
+        "init_command": (
+            "SET SESSION default_storage_engine='InnoDB', "
+            "sql_mode='STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY,NO_ENGINE_SUBSTITUTION'"
+        ),
+    },
+    "TEST": {"CHARSET": "utf8mb4", "COLLATION": "utf8mb4_0900_ai_ci"},
 }}
 AUTH_USER_MODEL = "accounts.User"
 AUTH_PASSWORD_VALIDATORS = [

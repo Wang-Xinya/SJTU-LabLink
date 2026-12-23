@@ -36,7 +36,7 @@
 
 已预留状态值：`draft`、`submitted`、`under_review`、`accepted`、`rejected`、`withdrawn`、`confirmed`、`cancelled`。
 
-有效申请状态目前定义为 `draft`、`submitted`、`under_review`、`accepted`、`confirmed`。数据库条件唯一约束保证同一学生对同一公告最多存在一份有效申请。被撤回、拒绝或取消后，后续可重新申请。
+有效申请状态目前定义为 `draft`、`submitted`、`under_review`、`accepted`、`confirmed`。MySQL 生成列与复合唯一索引保证同一学生对同一公告最多存在一份有效申请。被撤回、拒绝或取消后，后续可重新申请。
 
 ### `applications.ApplicationAnswer`
 
@@ -46,7 +46,7 @@
 
 初次提交时写入一条事件：`from_status=""`、`to_status="submitted"`、`actor=提交学生`。后续状态流转应继续追加事件，不要覆盖或删除历史记录。
 
-## D 部分对接建议
+## D 部分对接建议（原始交接记录）
 
 1. 导师待审核申请可从 `Application.objects.filter(opportunity__owner=request.user)` 查询，并使用 `select_related("student", "opportunity")`、`prefetch_related("answers")`。
 2. 每次状态变更应在 `transaction.atomic()` 中锁定 `Application`，校验当前状态、操作者角色和公告归属，再更新 `application.status` 与 `updated_at`。
@@ -64,6 +64,6 @@
 - `applications/`：学生本人申请列表。
 - `applications/<pk>/`：学生本人申请详情。
 
-## 暂未包含
+## D 部分接续结果
 
-本模块未实现附件上传、导师审核列表、状态机、撤回、通过/拒绝、学生确认、取消及名额占用。这些由后续模块完成。
+已实现草稿、审核、撤回、双选、取消、名额约束和申请审计。提交入口保留，正式规则和验收命令见 [D 模块说明](application-workflow.md)。附件上传未纳入本次开发。

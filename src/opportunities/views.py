@@ -12,6 +12,7 @@ from django.views.generic import DetailView, ListView, TemplateView
 
 from accounts.access import advisor_required, platform_admin_required
 from accounts.models import AuditEvent, User
+from applications.services import occupied, with_capacity
 from labs.models import AdvisorProfile, Lab
 from .forms import OpportunityForm, SearchForm, TakedownForm
 from .form_field_forms import FormFieldForm
@@ -62,6 +63,7 @@ class OpportunityDetail(DetailView):
         context["form_fields"] = form_fields
         context["has_application_form"] = form_fields.exists()
         context["existing_application"] = None
+        context["remaining"] = self.object.slots - occupied(self.object)
         user = self.request.user
         if user.is_authenticated and user.is_active and user.role == User.Role.STUDENT:
             from applications.models import Application
@@ -84,7 +86,8 @@ def locked_advisor(request):
 @advisor_required
 def workspace(request):
     return render(request, "opportunities/manage.html", {
-        "page_obj": Paginator(Opportunity.objects.filter(owner=request.user).select_related("lab").order_by("-updated_at", "-pk"), 20)
+        "page_obj": Paginator(with_capacity(Opportunity.objects.filter(owner=request.user))
+                              .select_related("lab").order_by("-updated_at", "-pk"), 20)
             .get_page(request.GET.get("page")),
     })
 
@@ -214,9 +217,15 @@ def edit_opportunity(request, pk):
         item = get_object_or_404(items.filter(owner=owner), pk=pk)
         if item.status == Opportunity.Status.ARCHIVED:
             raise PermissionDenied("已下架公告不可修改。")
+        old_slots = item.slots
         form = OpportunityForm(request.POST if request.method == "POST" else None, instance=item)
         if request.method == "POST" and form.is_valid():
             form.save()
+            if old_slots != item.slots:
+                AuditEvent.objects.create(
+                    actor=owner, action=AuditEvent.Action.SLOT_CHANGED, target=f"opportunity:{pk}",
+                    changes={"before": old_slots, "after": item.slots},
+                )
             messages.success(request, "公告已保存。")
             return redirect("opportunity_preview", pk=pk)
     return render(request, "form.html", {"form": form, "title": "编辑公告", "submit_label": "保存"})
@@ -258,7 +267,8 @@ def moderation(request):
     items = Opportunity.objects.filter(status__in=[Opportunity.Status.PUBLISHED, Opportunity.Status.CLOSED,
                                                    Opportunity.Status.ARCHIVED]).with_byline()
     return render(request, "opportunities/manage.html", {
-        "page_obj": Paginator(items, 20).get_page(request.GET.get("page")),
+        "page_obj": Paginator(with_capacity(items).order_by("-published_at", "-pk"), 20)
+            .get_page(request.GET.get("page")),
         "moderator": True,
     })
 
@@ -295,6 +305,7 @@ def takedown(request, pk):
             status__in=[Opportunity.Status.PUBLISHED, Opportunity.Status.CLOSED],
         ), pk=pk)
         form = TakedownForm(request.POST if request.method == "POST" else None)
+        pending = item.applications.filter(status="accepted").count()
         if request.method == "POST" and form.is_valid():
             before = item.status
             item.status = Opportunity.Status.ARCHIVED
@@ -305,6 +316,8 @@ def takedown(request, pk):
             return redirect("moderation")
     return render(request, "form.html", {
         "title": f"下架公告 · {item.title}", "form": form, "submit_label": "确认下架",
-        "description": "下架后公告将从公开页面移除，导师无法自行重新发布。",
+        "description": "下架后公告将从公开页面移除，导师无法自行重新发布。" + (
+            f"仍有 {pending} 份拟接收。下架后将无法确认，请联系师生处理预占名额。" if pending else ""
+        ),
         "review_item": item,
     })

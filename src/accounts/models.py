@@ -45,6 +45,8 @@ class AuditEvent(models.Model):
         PASSWORD_CHANGED = "password_changed", "修改密码"
         REGISTERED = "registered", "注册"
         ACCOUNT_CHANGED = "account_changed", "更新账号"
+        APPLICATION_DENIED = "application_denied", "拒绝访问申请"
+        SLOT_CHANGED = "slot_changed", "调整招生名额"
         OPPORTUNITY_STATUS = "opportunity_status", "更新公告状态"
         OPPORTUNITY_TAKEDOWN = "opportunity_takedown", "下架公告"
         OPPORTUNITY_DELETED = "opportunity_deleted", "删除公告"
@@ -73,13 +75,16 @@ class AdvisorRegistration(models.Model):
     lab = models.ForeignKey("labs.Lab", null=True, blank=True, on_delete=models.PROTECT)
     new_lab_data = models.JSONField(default=dict, blank=True)
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.PENDING)
+    pending_username = models.GeneratedField(
+        expression=models.Case(models.When(status="pending", then=models.functions.Lower("username"))),
+        output_field=models.CharField(max_length=150), db_persist=True, null=True,
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ["-created_at", "-pk"]
         constraints = [
             models.UniqueConstraint(
-                models.functions.Lower("username"),
-                condition=models.Q(status="pending"), name="unique_pending_advisor_username",
+                fields=["pending_username"], name="unique_pending_advisor_username",
             ),
         ]

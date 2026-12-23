@@ -6,13 +6,16 @@
 {% include "accounts/nav.html" %}
 {% else %}
 <p class="eyebrow">资料与公告</p><h1>导师工作台</h1>
-<nav class="actions subnav" aria-label="导师工作台"><a class="button" href="{% url 'opportunity_create' %}">新建公告</a><a href="{% url 'advisor_edit' %}">编辑导师主页</a><a href="{% url 'lab_edit' %}">编辑实验室主页</a></nav>
+<nav class="actions subnav" aria-label="导师工作台"><a class="button" href="{% url 'opportunity_create' %}">新建公告</a><a href="{% url 'review_applications' %}">申请审核</a><a href="{% url 'advisor_edit' %}">编辑导师主页</a><a href="{% url 'lab_edit' %}">编辑实验室主页</a></nav>
 {% endif %}
-<div class="table-wrap"><table><thead><tr><th scope="col">公告</th><th scope="col">状态</th><th scope="col">截止（北京时间）</th><th scope="col">操作</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th scope="col">公告</th><th scope="col">状态</th><th scope="col">截止（北京时间）</th><th scope="col">拟接收 / 已确认 / 总名额</th><th scope="col">操作</th></tr></thead><tbody>
 {% for item in page_obj %}
 <tr><td>{{ item.title }}{% if moderator %}<br><strong>{{ item.owner.advisor_profile.name|default:"—" }}</strong><br><span class="muted">{{ item.lab.name }}</span>{% endif %}</td><td>{{ item.get_status_display }}{% if item.status == "published" and not item.is_open %} · 未开放{% endif %}</td><td>{{ item.deadline|date:"Y-m-d H:i" }}</td>
+<td>{{ item.reserved }} / {{ item.confirmed }} / {{ item.slots }}<br>
+{% if moderator %}<a href="{% url 'application_audit' %}?opportunity={{ item.pk }}">查看申请事件</a>
+{% else %}<a href="{% url 'review_applications' %}?opportunity={{ item.pk }}">审核申请</a>{% endif %}</td>
 <td>{% if moderator %}{% if item.status != "archived" %}<a href="{% url 'opportunity_takedown' item.pk %}">查看并下架</a>{% else %}—{% endif %}{% else %}<a href="{% url 'opportunity_preview' item.pk %}">预览与维护</a><br><a href="{% url 'opportunity_form_fields' item.pk %}">配置申请表单</a>{% endif %}</td></tr>
-{% empty %}<tr><td colspan="4">暂无公告。</td></tr>{% endfor %}
+{% empty %}<tr><td colspan="5">暂无公告。</td></tr>{% endfor %}
 </tbody></table></div>
 {% include "pagination.html" %}
 {% endblock %}
