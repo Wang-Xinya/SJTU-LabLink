@@ -179,7 +179,8 @@ def review_advisor_registration(request, pk):
                 entry.status = AdvisorRegistration.Status.REJECTED
                 action = AuditEvent.Action.ADVISOR_REJECTED
             if not form.errors:
-                entry.password_hash = ""
+                # 审核完成后清除待审核记录中暂存的密码哈希，避免敏感数据留存；并非硬编码口令
+                entry.password_hash = ""  # nosec B105
                 entry.save(update_fields=["password_hash", "status", "lab"])
                 AuditEvent.objects.create(actor=request.user, action=action, target=f"advisor_registration:{pk}")
                 messages.success(request, "导师注册申请已处理。")

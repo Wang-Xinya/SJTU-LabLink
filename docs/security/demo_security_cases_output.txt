@@ -1,0 +1,49 @@
+SJTU LabLink · E 模块安全用例现场演示
+本地真实 HTTP 服务：http://127.0.0.1:11812  |  生产安全配置 (DEBUG=0)  |  数据库 127.0.0.1:13306
+
+==> 演示 1/4  生产安全配置：安全响应头 & 安全 Cookie（ST-13 / SEC-07）
+  GET /accounts/login/ -> 200
+  Content-Security-Policy     : default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+  Strict-Transport-Security   : max-age=31536000
+  X-Frame-Options             : DENY   X-Content-Type-Options: nosniff
+  Server                      : LabLink  （不再暴露框架/Python 版本）
+  Set-Cookie                  : csrftoken=5y9ekVSSo943X71oWA2Q5hOS9wyeDkGO; expires=Sun, 26 Dec 2027 09:42:41 GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Lax; Secure
+  [PASS] CSP 严格同源策略存在  — 阻断外部脚本/内联注入
+  [PASS] HSTS 强制 HTTPS 存在  — 1 年有效期
+  [PASS] X-Frame-Options=DENY  — 防点击劫持
+  [PASS] X-Content-Type-Options=nosniff  — 防 MIME 嗅探
+  [PASS] Server 头中性化  — 无版本泄露
+  [PASS] Cookie 带 HttpOnly + Secure + SameSite  — 防 JS 读取 / 仅 HTTPS 传输 / 防跨站携带
+  [PASS] HTTP 请求强制 301 跳转 HTTPS  — status=301 Location=https://127.0.0.1:11812/accounts/login/
+
+==> 演示 2/4  CSRF 拦截（ST-06 / SEC-03）
+  POST /accounts/login/ （不带 X-CSRFToken） -> 403
+  [PASS] 无 CSRF token 的写操作被拒  — 403 CSRF verification failed
+  POST /accounts/login/ （带正确 X-CSRFToken） -> 302
+  [PASS] 带合法 CSRF token 可正常登录  — 302 跳转首页
+
+==> 演示 3/4  登录限速 429（ST-15 / SEC-08）
+  第  1 次错误登录 -> 200
+  第 20 次错误登录 -> 200
+  第 21 次错误登录 -> 429  Retry-After=300s
+  状态码统计：{200: 20, 429: 1}
+  [PASS] 前 20 次放行（200）  — 应用层按来源 IP 计数，窗口 300 秒
+  [PASS] 第 21 次触发 429  — Too Many Requests
+  [PASS] 返回 Retry-After: 300  — 告诉客户端重试等待时间
+  [PASS] 页面提示登录尝试过多  — 友好提示，不泄露账号是否存在
+  [PASS] 写入 login_limited 审计事件  — 可追溯的限速日志
+
+==> 演示 4/4  越权访问被拒（ST-04 / SEC-02）
+  [PASS] 学生 A 登录成功（后续越权测试前提）  — status=302
+  学生访问平台管理员页 /accounts/manage/      -> 403
+  学生访问审计页       /accounts/audit/       -> 403
+  学生访问导师审核页   /applications/review/  -> 403
+  [PASS] 角色越权访问全部 403  — platform_admin_required / advisor_required
+  学生 A 访问学生 B 的申请 /applications/1/ -> 404
+  [PASS] 对象级越权被拒（404）  — visible_to() 按所属关系过滤，不泄露是否存在
+  [PASS] 本人访问自己的申请正常（200）  — 对照，证明并非路由失效
+  未登录访问 /applications/ -> 302  Location=/accounts/login/?next=/applications/
+  [PASS] 未登录访问受保护页 302 跳登录  — @login_required 拦截
+
+汇总：19/19 项现场演示通过
+结论：429 限速 / CSRF 拦截 / 越权拒绝 / 安全响应头均已在真实 HTTP 层验证通过。

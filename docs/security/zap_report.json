@@ -1,0 +1,473 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.1",
+	"@generated": "Sun, 27 Dec 2026 17:07:14",
+	"created": "2026-12-27T09:07:14.336181400Z",
+	"insights":[
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.error",
+			"description": "ZAP errors logged - see the zap.log file for details",
+			"statistic": "3"
+		},
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "31"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://127.0.0.1:8000",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "83"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://127.0.0.1:8000",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "2"
+		},
+		{
+			"level": "Info",
+			"reason": "Exceeded Low",
+			"site": "http://127.0.0.1:8000",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "13"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://127.0.0.1:8000",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://127.0.0.1:8000",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "80"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://127.0.0.1:8000",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "20"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://127.0.0.1:8000",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "15"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://127.0.0.1:8000",
+			"@host": "127.0.0.1",
+			"@port": "8000",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "4",
+							"uri": "http://127.0.0.1:8000/accounts/login/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/login\/ ()(csrfmiddlewaretoken,password,username)",
+							"method": "POST",
+							"param": "username",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=username\nuserValue=ZAP\npasswordParam=password\nreferer=http://127.0.0.1:8000/accounts/login/\ncsrfToken=csrfmiddlewaretoken"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=username</p><p>userValue=ZAP</p><p>passwordParam=password</p><p>referer=http://127.0.0.1:8000/accounts/login/</p><p>csrfToken=csrfmiddlewaretoken</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "32"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "2",
+							"uri": "http://127.0.0.1:8000/accounts/login/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/login\/",
+							"method": "GET",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "0",
+							"uri": "http://127.0.0.1:8000/accounts/register/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/",
+							"method": "GET",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "1",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/",
+							"method": "GET",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "3",
+							"uri": "http://127.0.0.1:8000/accounts/register/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/ ()(csrfmiddlewaretoken,password1,password2,username)",
+							"method": "POST",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "5",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "6",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						}
+					],
+					"count": "6",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>cookie:csrftoken</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "15"
+				},
+				{
+					"pluginid": "10104",
+					"alertRef": "10104",
+					"alert": "User Agent Fuzzer",
+					"name": "User Agent Fuzzer",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>Check for differences in response based on fuzzed User Agent (eg. mobile sites, access as a Search Engine Crawler). Compares the response statuscode and the hashcode of the response body with the original response.</p>",
+					"instances":[ 
+						{
+							"id": "179",
+							"uri": "http://127.0.0.1:8000/accounts/login/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/login\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "176",
+							"uri": "http://127.0.0.1:8000/accounts/register/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "177",
+							"uri": "http://127.0.0.1:8000/accounts/register/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/5.0 (Windows NT 10.0; Trident/7.0; rv:11.0) like Gecko",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "178",
+							"uri": "http://127.0.0.1:8000/accounts/register/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/75.0.3739.0 Safari/537.36 Edg/75.0.109.0",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "180",
+							"uri": "http://127.0.0.1:8000/accounts/register/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-project-web-security-testing-guide/</p>",
+					"cweid": "0",
+					"wascid": "0",
+					"sourceid": "9601"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "User Controllable HTML Element Attribute (Potential XSS)",
+					"name": "User Controllable HTML Element Attribute (Potential XSS)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
+					"instances":[ 
+						{
+							"id": "8",
+							"uri": "http://127.0.0.1:8000/opportunities/?direction=ZAP&q=ZAP&state=Oklahoma",
+							"nodeName": "http:\/\/127.0.0.1:8000\/opportunities\/ (direction,q,state)",
+							"method": "GET",
+							"param": "direction",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/opportunities/?direction=ZAP&q=ZAP&state=Oklahoma\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\ndirection=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "11",
+							"uri": "http://127.0.0.1:8000/opportunities/?direction=ZAP&q=ZAP&state=Oklahoma",
+							"nodeName": "http:\/\/127.0.0.1:8000\/opportunities\/ (direction,q,state)",
+							"method": "GET",
+							"param": "q",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/opportunities/?direction=ZAP&q=ZAP&state=Oklahoma\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nq=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "9",
+							"uri": "http://127.0.0.1:8000/accounts/register/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/ ()(csrfmiddlewaretoken,password1,password2,username)",
+							"method": "POST",
+							"param": "password1",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\npassword1=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "12",
+							"uri": "http://127.0.0.1:8000/accounts/register/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/ ()(csrfmiddlewaretoken,password1,password2,username)",
+							"method": "POST",
+							"param": "password2",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\npassword2=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "14",
+							"uri": "http://127.0.0.1:8000/accounts/register/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/ ()(csrfmiddlewaretoken,password1,password2,username)",
+							"method": "POST",
+							"param": "username",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nusername=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "67",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nmode=existing\n\nThe user-controlled value was:\nexisting"
+						},
+						{
+							"id": "10",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "new_lab-department",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nnew_lab-department=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "13",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "new_lab-direction",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nnew_lab-direction=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "16",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "new_lab-name",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nnew_lab-name=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "65",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "new_lab-public_email",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nnew_lab-public_email=foo-bar@example.com\n\nThe user-controlled value was:\nfoo-bar@example.com"
+						},
+						{
+							"id": "18",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "password1",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\npassword1=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "19",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "password2",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\npassword2=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "20",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "profile-department",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nprofile-department=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "21",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "profile-direction",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nprofile-direction=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "22",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "profile-name",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nprofile-name=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "66",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "profile-public_email",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nprofile-public_email=foo-bar@example.com\n\nThe user-controlled value was:\nfoo-bar@example.com"
+						},
+						{
+							"id": "23",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "profile-title",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nprofile-title=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "24",
+							"uri": "http://127.0.0.1:8000/accounts/register/advisor/",
+							"nodeName": "http:\/\/127.0.0.1:8000\/accounts\/register\/advisor\/ ()(csrfmiddlewaretoken,lab,mode,new_lab-department,new_lab-description,new_lab-direction,new_lab-name,new_lab-public_email,password1,password2,profile-bio,profile-department,profile-direction,profile-name,profile-public_email,profile-title,username)",
+							"method": "POST",
+							"param": "username",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8000/accounts/register/advisor/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nusername=ZAP\n\nThe user-controlled value was:\nzap"
+						}
+					],
+					"count": "18",
+					"systemic": false,
+					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
+					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>http://127.0.0.1:8000/opportunities/?direction=ZAP&q=ZAP&state=Oklahoma</p><p></p><p>appears to include user input in:</p><p>a(n) [input] tag [value] attribute</p><p></p><p>The user input found was:</p><p>direction=ZAP</p><p></p><p>The user-controlled value was:</p><p>zap</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "37"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

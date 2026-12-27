@@ -4,6 +4,8 @@
 
 本地课程演示步骤见 [项目 README](../README.md)。使用 [MySQL 8.4 配置](../docs/mysql.md) 连接 InnoDB。迁移文件已纳入源码，请将数据库和密钥排除在版本控制之外。
 
+面向正式域名的完整可复现部署流程（含 Nginx / Gunicorn / 网关限速 / HTTPS+HSTS 配置与验收清单）见 [部署手册](../docs/security/deployment_manual.md)。
+
 在面向公共网络的环境部署前完成以下配置。
 
 1. 保持 `LABLINK_DEBUG` 未设置，注入足够长的随机 `LABLINK_SECRET_KEY`，并用 `LABLINK_ALLOWED_HOSTS` 设置逗号分隔的正式域名。

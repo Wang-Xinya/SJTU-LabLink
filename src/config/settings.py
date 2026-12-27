@@ -10,7 +10,8 @@ SECRET_KEY = os.getenv("LABLINK_SECRET_KEY")
 if not SECRET_KEY:
     if not DEBUG:
         raise ImproperlyConfigured("Production requires LABLINK_SECRET_KEY.")
-    SECRET_KEY = "django-insecure-local-development-only-never-deploy"
+    # 仅用于 DEBUG=1 的本地开发；生产模式必须先注入 LABLINK_SECRET_KEY，否则上方直接抛异常
+    SECRET_KEY = "django-insecure-local-development-only-never-deploy"  # nosec B105
 ALLOWED_HOSTS = [
     host.strip() for host in os.getenv("LABLINK_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",")
     if host.strip()
@@ -28,6 +29,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "config.middleware.SecurityHeadersMiddleware",
 ]
 ROOT_URLCONF = "config.urls"
 TEMPLATES = [{
@@ -85,10 +87,14 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "home"
 SESSION_COOKIE_AGE = 60 * 60 * 8
-SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_HTTPONLY = CSRF_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = CSRF_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT = not DEBUG
 SECURE_HSTS_SECONDS = 0 if DEBUG else 31536000
+# 仅在受信任反向代理用 proxy_set_header 覆盖（而非透传客户端）X-Forwarded-Proto 时启用，
+# 否则 HTTPS 终止在反代、以 HTTP 回源会导致 SECURE_SSL_REDIRECT 无限重定向。
+if os.getenv("LABLINK_TRUST_PROXY_SSL_HEADER") == "1":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
 X_FRAME_OPTIONS = "DENY"

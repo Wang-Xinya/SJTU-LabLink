@@ -1,0 +1,61 @@
+
+[1;36m==> 前置检查[0m
+    DRY-RUN 模式：只打印流程，不执行任何系统改动
+    DOMAIN=lablink.example.edu.cn  APP_DIR=/srv/lablink  RUN_USER=lablink  DB=lablink@127.0.0.1:3306/lablink
+
+[1;36m==> 步骤 1/10 安装前置软件与创建账号[0m
+  [dry-run] sudo apt update
+  [dry-run] sudo apt install -y python3 python3-venv python3-pip nginx mysql-client curl
+  [dry-run] sudo useradd --system --home-dir /srv/lablink --shell /usr/sbin/nologin lablink
+  [dry-run] sudo mkdir -p /srv/lablink /etc/lablink
+  [dry-run] sudo chown -R lablink:lablink /srv/lablink
+  [dry-run] sudo chmod 700 /etc/lablink
+
+[1;36m==> 步骤 2/10 创建 MySQL 数据库与最小权限账号[0m
+  [dry-run] mysql <<SQL (CREATE DATABASE / CREATE USER / GRANT)
+
+[1;36m==> 步骤 3/10 部署代码与 Python 环境[0m
+  [dry-run] sudo -u lablink: git clone(if absent) + venv + pip install requirements + gunicorn
+
+[1;36m==> 步骤 4/10 写入环境变量文件 /etc/lablink/env[0m
+  [dry-run] tee /etc/lablink/env (stdin, 9 行)
+  [dry-run] sudo chmod 600 /etc/lablink/env
+  [dry-run] sudo chown lablink:lablink /etc/lablink/env
+
+[1;36m==> 步骤 5/10 migrate / collectstatic / check --deploy / createsuperuser[0m
+  [dry-run] sudo -u lablink: migrate + collectstatic + check --deploy + createsuperuser
+
+[1;36m==> 步骤 6/10 配置 systemd 并启动 Gunicorn[0m
+  [dry-run] tee /etc/systemd/system/lablink.service (stdin, 15 行)
+  [dry-run] sudo systemctl daemon-reload
+  [dry-run] sudo systemctl enable --now lablink
+  [dry-run] sudo systemctl status lablink --no-pager
+
+[1;36m==> 步骤 7/10 申请 TLS 证书并配置 Nginx[0m
+  [dry-run] sudo apt install -y certbot python3-certbot-nginx
+  [dry-run] sudo certbot certonly --standalone -d lablink.example.edu.cn
+  [dry-run] tee /etc/nginx/conf.d/lablink_limits.conf (stdin, 2 行)
+  [dry-run] tee /etc/nginx/lablink_proxy.conf (stdin, 6 行)
+  [dry-run] tee /etc/nginx/conf.d/lablink.conf (stdin, 35 行)
+  [dry-run] sudo sed -i s|<DOMAIN>|lablink.example.edu.cn|g /etc/nginx/conf.d/lablink.conf
+  [dry-run] sudo nginx -t
+  [dry-run] sudo systemctl reload nginx
+
+[1;36m==> 步骤 8/10 验收[0m
+    [dry-run] curl -I http://lablink.example.edu.cn/ （HTTPS 跳转）
+    [dry-run] curl -I https://lablink.example.edu.cn/accounts/login/ （安全响应头）
+    [dry-run] curl -s -D - -o /dev/null https://lablink.example.edu.cn/accounts/login/ （安全 Cookie）
+    [dry-run] curl -I https://lablink.example.edu.cn/static/site.css （静态文件）
+    [dry-run] 连续 30 次 POST /accounts/login/ 检查 429 网关限速
+    [dry-run] systemctl is-active lablink nginx
+
+[1;36m==> 步骤 9/10 备份与日常更新命令（模板，首次部署不自动更新）[0m
+    备份: mysqldump --single-transaction lablink | gzip > /var/backups/lablink/lablink-$(date +%F-%H%M).sql.gz
+    更新: git pull --ff-only && pip install -r requirements.txt && migrate && collectstatic --noinput && check --deploy && systemctl restart lablink
+
+[1;36m==> 步骤 10/10 回滚命令（模板，仅故障时手工执行）[0m
+    回退代码: git checkout $(git rev-parse HEAD~1)
+    恢复数据库: gunzip < 备份.sql.gz | mysql lablink; systemctl restart lablink
+
+[1;36m==> 完成[0m
+    以上为 DRY-RUN 预演，未改动系统。真实部署请在 Linux 服务器执行: sudo bash deploy.sh
