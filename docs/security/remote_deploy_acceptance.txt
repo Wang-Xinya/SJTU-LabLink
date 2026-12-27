@@ -1,0 +1,7 @@
+============================================================================
+SJTU LabLink 远程一键部署助手 · 2026-12-27 20:54:32
+============================================================================
+[OK] paramiko 5.1.0
+[OK] deploy.sh: C:\Users\ivy\WorkBuddy\2026-12-27-16-42-10\SJTU-LabLink\docs\security\deploy.sh
+[OK] 日志输出: C:\Users\ivy\WorkBuddy\2026-12-27-16-42-10\SJTU-LabLink\docs\security\remote_deploy_acceptance.txt
+自检结论: 通过，等待 --host / --password 即可连接
