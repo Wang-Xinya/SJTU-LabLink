@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SJTU LabLink 一键部署脚本（Linux / Ubuntu-Debian）
-# 对应 docs/security/deploy_commands.md 的 14 个命令块。
+# 步骤与配置口径对应 docs/security/deployment_manual.md（部署手册）。
 # 用法：
 #   sudo bash deploy.sh --dry-run     # 只打印步骤与命令，不改动系统（可用于流程校验）
 #   sudo bash deploy.sh              # 真实部署（需 root 或 sudo）

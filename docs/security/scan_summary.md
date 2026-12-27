@@ -5,7 +5,7 @@
 ## 1. Bandit（SAST，静态代码分析）
 
 - 命令：`bandit -r src -f html -o docs/security/bandit_report.html`（同时输出 `bandit_report.txt`）
-- 版本：Bandit 1.9.4；扫描 2,355 行代码
+- 版本：Bandit 1.9.4；扫描 2,381 行代码
 - 结果：**High 0 / Medium 0 / Low 0**（已通过 `# nosec B105` 显式排除 2 条误报）
 
 | 编号 | 原级别 | 位置 | 误报说明与处理 |
