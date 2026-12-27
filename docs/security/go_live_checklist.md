@@ -2,7 +2,7 @@
 
 > 目标：把 SJTU LabLink 部署到公网域名，浏览器可访问、HTTPS 证书可信、6 条验收通过。  
 > 当前状态：**代码与脚本已全部就绪**，唯一缺的是外部资源（服务器、域名、凭据）。  
-> 配套：[部署手册](deployment_manual.md) · [命令清单](deploy_commands.md) · [一键脚本](deploy.sh) · [本机生产栈记录](production_stack_local.md)
+> 配套：[部署手册](deployment_manual.md) · [命令清单](deploy_commands.md) · [一键脚本](deploy.sh) · [本机生产栈记录](production_stack_local.md) · [华为云服务器部署手把手指南](huawei_cloud_deploy_guide.md)
 
 ---
 
@@ -75,6 +75,13 @@ SSH 端口: 22
 
 > **给课程演示的推荐组合**：按量付费最低配 Ubuntu 云主机 + `sslip.io` 免 DNS 域名。  
 > 不用买域名、不用配 A 记录，Let's Encrypt 也能签证书。
+
+> ⚠️ **备案坑（务必先看）**：若服务器买在**中国大陆区域**（如华北-北京四），
+> 按华为云规定对外提供 Web 服务**必须完成 ICP 备案**，连只用公网 IP 访问也一样；
+> 管局审核要 1–20 工作日，课程 ddl 内来不及，且会直接返回「该网站暂时无法访问」阻断页。
+> 因此推荐组合里的云主机要选 **非中国大陆区域**（中国香港 / 亚太-新加坡），
+> 其余配置不变即可免备案。华为云 ECS 逐项购买、CloudShell 登录、WinSCP 传文件的
+> 手把手教学见 [华为云服务器部署手把手指南](huawei_cloud_deploy_guide.md)。
 
 **弄到后发我**：域名字符串一行即可，例如 `lablink.example-lab.cn` 或 `1.2.3.4.sslip.io`；  
 并说一句「A 记录已加」或「用 sslip.io，无需 A 记录」。
