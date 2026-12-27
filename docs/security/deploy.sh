@@ -5,6 +5,12 @@
 #   sudo bash deploy.sh --dry-run     # 只打印步骤与命令，不改动系统（可用于流程校验）
 #   sudo bash deploy.sh              # 真实部署（需 root 或 sudo）
 # 可通过环境变量覆盖变量，例如：DOMAIN=lab.example.edu.cn bash deploy.sh --dry-run
+#
+# 常用可选变量（真实部署时按需设置）：
+#   INSTALL_MYSQL_SERVER=1   本机安装 MySQL 服务端（默认 1；用外部 RDS 时设为 0 并指定 DB_HOST）
+#   MYSQL_ROOT_PASS=...      MySQL root 密码（Ubuntu auth_socket 免密时留空）
+#   ADMIN_USER/ADMIN_EMAIL/ADMIN_PASSWORD   首次创建超级管理员（不设则跳过，可事后手工建）
+#   SKIP_CERTBOT=1          已有证书时跳过 Certbot，需同时给 CERT_CRT / CERT_KEY
 set -euo pipefail
 
 # ---------------------------------------------------------------------------
@@ -30,6 +36,14 @@ DB_PORT="${DB_PORT:-3306}"
 DB_NAME="${DB_NAME:-lablink}"
 DB_USER="${DB_USER:-lablink}"
 ENV_FILE=/etc/lablink/env
+INSTALL_MYSQL_SERVER="${INSTALL_MYSQL_SERVER:-1}"
+MYSQL_ROOT_PASS="${MYSQL_ROOT_PASS:-}"
+ADMIN_USER="${ADMIN_USER:-}"
+ADMIN_EMAIL="${ADMIN_EMAIL:-}"
+ADMIN_PASSWORD="${ADMIN_PASSWORD:-}"
+SKIP_CERTBOT="${SKIP_CERTBOT:-0}"
+CERT_CRT="${CERT_CRT:-}"
+CERT_KEY="${CERT_KEY:-}"
 
 log()  { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
 info() { printf '    %s\n' "$*"; }
@@ -63,6 +77,10 @@ else
     echo "错误：需要 root 权限，请用 sudo 运行。" >&2
     exit 1
   fi
+  if [[ "$DOMAIN" == "lablink.example.edu.cn" ]]; then
+    echo "错误：DOMAIN 仍是占位域名，请用 DOMAIN=<你的正式域名> sudo bash deploy.sh 指定。" >&2
+    exit 1
+  fi
 fi
 info "DOMAIN=$DOMAIN  APP_DIR=$APP_DIR  RUN_USER=$RUN_USER  DB=$DB_USER@$DB_HOST:$DB_PORT/$DB_NAME"
 
@@ -80,7 +98,11 @@ fi
 # ---------------------------------------------------------------------------
 log "步骤 1/10 安装前置软件与创建账号"
 sudo_run apt update
-sudo_run apt install -y python3 python3-venv python3-pip nginx mysql-client curl
+# mysqlclient 需要编译依赖；mysql-server 仅在 INSTALL_MYSQL_SERVER=1 时本机安装
+APT_PKGS="python3 python3-venv python3-pip nginx curl ca-certificates"
+APT_PKGS="$APT_PKGS default-libmysqlclient-dev pkg-config python3-dev build-essential"
+if [[ "$INSTALL_MYSQL_SERVER" == "1" ]]; then APT_PKGS="$APT_PKGS mysql-server mysql-client"; else APT_PKGS="$APT_PKGS mysql-client"; fi
+sudo_run apt install -y $APT_PKGS
 sudo_run useradd --system --home-dir "$APP_DIR" --shell /usr/sbin/nologin "$RUN_USER"
 sudo_run mkdir -p "$APP_DIR" /etc/lablink
 sudo_run chown -R "$RUN_USER:$RUN_USER" "$APP_DIR"
@@ -93,7 +115,13 @@ log "步骤 2/10 创建 MySQL 数据库与最小权限账号"
 if (( DRY_RUN )); then
   printf '  [dry-run] mysql <<SQL (CREATE DATABASE / CREATE USER / GRANT)\n'
 else
-  mysql -h "$DB_HOST" -P "$DB_PORT" -u root -p <<SQL
+  if [[ "$INSTALL_MYSQL_SERVER" == "1" ]]; then
+    sudo systemctl enable --now mysql
+    sudo systemctl is-active mysql
+  fi
+  MYSQL_AUTH=(-h "$DB_HOST" -P "$DB_PORT" -u root)
+  if [[ -n "$MYSQL_ROOT_PASS" ]]; then MYSQL_AUTH+=("-p$MYSQL_ROOT_PASS"); fi
+  mysql "${MYSQL_AUTH[@]}" <<SQL
 CREATE DATABASE IF NOT EXISTS ${DB_NAME} CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 CREATE USER IF NOT EXISTS '${DB_USER}'@'127.0.0.1' IDENTIFIED BY '${DB_PASS}';
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, REFERENCES ON ${DB_NAME}.* TO '${DB_USER}'@'127.0.0.1';
@@ -144,14 +172,25 @@ log "步骤 5/10 migrate / collectstatic / check --deploy / createsuperuser"
 if (( DRY_RUN )); then
   printf '  [dry-run] sudo -u %s: migrate + collectstatic + check --deploy + createsuperuser\n' "$RUN_USER"
 else
-  sudo -u "$RUN_USER" bash -c '
+  ADMIN_ARGS=()
+  if [[ -n "$ADMIN_USER" && -n "$ADMIN_PASSWORD" ]]; then
+    ADMIN_ARGS=(env "DJANGO_SUPERUSER_USERNAME=$ADMIN_USER"
+                    "DJANGO_SUPERUSER_EMAIL=${ADMIN_EMAIL:-admin@$DOMAIN}"
+                    "DJANGO_SUPERUSER_PASSWORD=$ADMIN_PASSWORD")
+  fi
+  sudo -u "$RUN_USER" "${ADMIN_ARGS[@]}" bash -c '
     set -e
     cd "'"$APP_DIR"'/src"
     set -a; . '"$ENV_FILE"'; set +a
     ../.venv/bin/python manage.py migrate
     ../.venv/bin/python manage.py collectstatic --noinput
     ../.venv/bin/python manage.py check --deploy
-    ../.venv/bin/python manage.py createsuperuser
+    if [ -n "${DJANGO_SUPERUSER_USERNAME:-}" ]; then
+      ../.venv/bin/python manage.py createsuperuser --noinput
+      echo "  已创建超级管理员 ${DJANGO_SUPERUSER_USERNAME}"
+    else
+      echo "  跳过创建超级管理员（未设置 ADMIN_USER/ADMIN_PASSWORD），可事后手工执行"
+    fi
   '
 fi
 
@@ -184,8 +223,33 @@ sudo_run systemctl status lablink --no-pager
 # 7. TLS 证书与 Nginx 配置（对应命令块 8-11）
 # ---------------------------------------------------------------------------
 log "步骤 7/10 申请 TLS 证书并配置 Nginx"
-sudo_run apt install -y certbot python3-certbot-nginx
-sudo_run certbot certonly --standalone -d "$DOMAIN"
+if [[ "$SKIP_CERTBOT" != "1" ]]; then
+  sudo_run apt install -y certbot python3-certbot-nginx
+  if (( ! DRY_RUN )); then
+    # Certbot standalone 的硬前提：域名已解析、80 端口空闲
+    if ! getent ahostsv4 "$DOMAIN" >/dev/null; then
+      echo "错误：域名 $DOMAIN 无法解析。请先在 DNS 添加 A 记录指向本机公网 IP，等待生效后重试。" >&2
+      exit 1
+    fi
+    if command -v ss >/dev/null && ss -ltn | grep -qE ':80[[:space:]]'; then
+      echo "错误：80 端口已被占用，Certbot standalone 需要 80 空闲（Nginx 此时尚未启动）。" >&2
+      exit 1
+    fi
+    info "域名解析正常，80 端口空闲，开始签发证书"
+  fi
+  sudo_run certbot certonly --standalone -d "$DOMAIN"
+else
+  info "SKIP_CERTBOT=1：复用已有证书（CERT_CRT / CERT_KEY）"
+  if (( ! DRY_RUN )); then
+    if [[ ! -f "$CERT_CRT" || ! -f "$CERT_KEY" ]]; then
+      echo "错误：SKIP_CERTBOT=1 时需设置 CERT_CRT 与 CERT_KEY 为已有证书/私钥路径。" >&2
+      exit 1
+    fi
+    sudo_run mkdir -p "/etc/letsencrypt/live/$DOMAIN"
+    sudo_run install -m 644 "$CERT_CRT" "/etc/letsencrypt/live/$DOMAIN/fullchain.pem"
+    sudo_run install -m 600 "$CERT_KEY" "/etc/letsencrypt/live/$DOMAIN/privkey.pem"
+  fi
+fi
 
 write_root_file /etc/nginx/conf.d/lablink_limits.conf <<'EOF'
 limit_req_zone $binary_remote_addr zone=lablink_login:10m rate=10r/m;
