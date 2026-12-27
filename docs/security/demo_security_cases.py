@@ -34,6 +34,39 @@ SRC = ROOT / "src"
 LOCAL_MYSQL = ROOT / ".mysql-local"
 CLIENT = LOCAL_MYSQL / "client.json"
 
+
+def ensure_app_python():
+    """自愈：若当前解释器缺 MySQLdb 或 Django 版本不符，改用生产栈所用解释器重跑。
+
+    本机常并存多个 Python（如 Anaconda 的 Django 4.2 与项目所需的 Django 5.2），
+    直接从 PowerShell 敲 `python docs/security/demo_security_cases.py` 时可能命中
+    错误环境而在 django.setup() 阶段报 ModuleNotFoundError: No module named 'MySQLdb'。
+    这里读取 .prod-stack/wsgi_python 标记，自动切换到与生产栈一致的运行环境。
+    """
+    import importlib.util
+    try:
+        import django
+        ver = tuple(int(x) for x in django.get_version().split(".")[:2])
+        ok = importlib.util.find_spec("MySQLdb") is not None and ver >= (5, 2)
+    except Exception:
+        ok = False
+    if ok:
+        return
+    marker = ROOT.parent / ".prod-stack" / "wsgi_python"
+    cand = marker.read_text(encoding="utf-8").strip() if marker.is_file() else ""
+    if cand and Path(cand).is_file() and Path(cand).resolve() != Path(sys.executable).resolve():
+        os.execv(cand, [cand, str(Path(__file__).resolve())] + sys.argv[1:])
+    raise SystemExit(
+        "当前 Python 缺少 mysqlclient(MySQLdb) 或 Django 版本低于 5.2，无法运行演示。\n"
+        "请改用项目所用解释器，例如：\n"
+        "  C:/Users/ivy/.workbuddy/binaries/python/versions/3.13.12/python.exe "
+        "docs/security/demo_security_cases.py\n"
+        "或先启动生产栈（prod_stack_ctl.sh start）生成 .prod-stack/wsgi_python 标记。"
+    )
+
+
+ensure_app_python()
+
 # ---------------------------------------------------------------------------
 # 0. 环境准备：生产安全配置 + 本地 MySQL 凭据
 # ---------------------------------------------------------------------------

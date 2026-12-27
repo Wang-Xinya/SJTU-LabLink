@@ -75,10 +75,32 @@ bash docs/security/prod_stack_ctl.sh stop
   证明**应用在生产配置下可以真实跑起来并通过全部安全边界**。
 - **公网仍待条件**：有公网 IP 的 Linux 服务器、正式域名（DNS A 记录）、80/443 可达、root/sudo 与 MySQL 凭据；
   届时执行 `DOMAIN=<你的域名> sudo bash deploy.sh` 即可完成公网上线（脚本已修健壮性说明见下）。
-- **Linux 真部署前需补 3 处**（当前 `deploy.sh` 面向"已有 MySQL 服务"的服务器）：
-  1. 步骤 1 的 apt 列表补 `mysql-server`（或指定外部 `DB_HOST`）与 `default-libmysqlclient-dev pkg-config python3-dev build-essential`（`mysqlclient` 编译依赖）；
-  2. 步骤 5 的 `createsuperuser` 改为 `--noinput` + `DJANGO_SUPERUSER_*` 环境变量，或移出脚本手工执行；
-  3. `certbot certonly --standalone` 要求域名已解析到本机且 80 端口可达；MySQL 8.4 需官方 APT 源（Ubuntu 自带 8.0 亦可运行）。
+- **`deploy.sh` 已完成健壮性修复**（早期版本面向"已有 MySQL 服务"的服务器，以下 3 处会阻塞真部署，现已补齐）：
+  1. 步骤 1 补 `mysql-server`（`INSTALL_MYSQL_SERVER=0` 可关）及 `default-libmysqlclient-dev pkg-config python3-dev build-essential`（`mysqlclient` 编译依赖）；
+  2. 步骤 5 的 `createsuperuser` 改为 `--noinput` + `ADMIN_USER`/`ADMIN_EMAIL`/`ADMIN_PASSWORD`，未设置则跳过，不再卡住非交互脚本；
+  3. Certbot 增加域名解析与 80 端口前置检查，`SKIP_CERTBOT=1` 可复用已有证书；另加占位域名与非 Linux 环境防呆。
+  `bash -n`、`--dry-run` 10 步、变量覆盖与防呆检查均已复验通过。详见 `go_live_checklist.md`。
+
+## 5.1 常见故障：`ModuleNotFoundError: No module named 'MySQLdb'`
+
+**现象**：在 PowerShell 里执行 `python docs/security/verify_prod_stack.py`，前 5 项 HTTPS 验收全部通过，
+第 6 项 `check --deploy` 抛栈报 `Error loading MySQLdb module / Did you install mysqlclient?`。
+
+**根因**：本机并存多个 Python 环境，PowerShell 的 `python` 命中 `D:\install\Anaconda\python.exe`
+（Django 4.2.30、未装 mysqlclient），而生产栈由项目所用解释器启动（Django 5.2.20、已装 mysqlclient）。
+旧版验收脚本在当前进程内 `django.setup()` 加载 MySQL backend，因此被启动它的 Python 环境拖累。
+**生产栈本身没有故障**——Waitress 用的是正确解释器，前 5 项真实 HTTPS 请求即为证据。
+
+**已修复**：
+- `.prod-stack/start_wsgi.py` 启动时把 `sys.executable` 写入 `.prod-stack/wsgi_python` 标记；
+- `verify_prod_stack.py` 第 6 项改为**子进程**调用 `manage.py check --deploy`，解释器优先取该标记，
+  并对依赖缺失做优雅降级（给出中文提示，不再抛栈中断整份验收）；
+- `demo_security_cases.py` 增加 `ensure_app_python()` 自愈：检测到环境不符时自动切到生产栈解释器重跑。
+
+**验证**：在 PowerShell（Anaconda Python）下重跑，
+`verify_prod_stack.py` → **6/6 通过**，`demo_security_cases.py` → **19/19 通过**。
+若仍遇到环境异常，也可直接用项目解释器显式运行：
+`C:/Users/ivy/.workbuddy/binaries/python/versions/3.13.12/python.exe docs/security/verify_prod_stack.py`。
 
 ## 6. 现场汇报怎么讲
 
@@ -95,4 +117,6 @@ bash docs/security/prod_stack_ctl.sh stop
 | `prod_stack_ctl.sh` | 生产栈一键启停/验收脚本 |
 | `verify_prod_stack.py` | 6 条生产验收脚本（真实 HTTPS） |
 | `production_stack_acceptance.txt` | 6/6 实测验收输出 |
+| `demo_security_cases.py` / `demo_security_cases_output.txt` | 现场安全用例真打脚本与 19/19 实测输出 |
+| `go_live_checklist.md` | 公网部署行动清单（4 项前置怎么弄、两种执行方式、排障） |
 | `deployment_manual.md` / `deploy_commands.md` / `deploy.sh` | 面向公网 Linux 的部署手册、命令清单与一键脚本 |

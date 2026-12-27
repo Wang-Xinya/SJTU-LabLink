@@ -1,20 +1,20 @@
 SJTU LabLink · E 模块安全用例现场演示
-本地真实 HTTP 服务：http://127.0.0.1:11812  |  生产安全配置 (DEBUG=0)  |  数据库 127.0.0.1:13306
+本地真实 HTTP 服务：http://127.0.0.1:7081  |  生产安全配置 (DEBUG=0)  |  数据库 127.0.0.1:13306
 
 ==> 演示 1/4  生产安全配置：安全响应头 & 安全 Cookie（ST-13 / SEC-07）
   GET /accounts/login/ -> 200
   Content-Security-Policy     : default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
-  Strict-Transport-Security   : max-age=31536000
+  Strict-Transport-Security   : max-age=31536000; includeSubDomains; preload
   X-Frame-Options             : DENY   X-Content-Type-Options: nosniff
   Server                      : LabLink  （不再暴露框架/Python 版本）
-  Set-Cookie                  : csrftoken=5y9ekVSSo943X71oWA2Q5hOS9wyeDkGO; expires=Sun, 26 Dec 2027 09:42:41 GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Lax; Secure
+  Set-Cookie                  : csrftoken=QFvkHqDCrecGVFUP3rTyEwwOw6KJJ0Ix; expires=Sun, 26 Dec 2027 12:38:50 GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Lax; Secure
   [PASS] CSP 严格同源策略存在  — 阻断外部脚本/内联注入
   [PASS] HSTS 强制 HTTPS 存在  — 1 年有效期
   [PASS] X-Frame-Options=DENY  — 防点击劫持
   [PASS] X-Content-Type-Options=nosniff  — 防 MIME 嗅探
   [PASS] Server 头中性化  — 无版本泄露
   [PASS] Cookie 带 HttpOnly + Secure + SameSite  — 防 JS 读取 / 仅 HTTPS 传输 / 防跨站携带
-  [PASS] HTTP 请求强制 301 跳转 HTTPS  — status=301 Location=https://127.0.0.1:11812/accounts/login/
+  [PASS] HTTP 请求强制 301 跳转 HTTPS  — status=301 Location=https://127.0.0.1:7081/accounts/login/
 
 ==> 演示 2/4  CSRF 拦截（ST-06 / SEC-03）
   POST /accounts/login/ （不带 X-CSRFToken） -> 403

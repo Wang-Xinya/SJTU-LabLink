@@ -10,10 +10,11 @@ SJTU LabLink 本机生产栈验收 · Nginx 1.28.0 + Waitress 3.0.2 + Django 5.2
           X-Content-Type-Options: nosniff
           Referrer-Policy: same-origin
           Server: nginx
-[3/6] 安全 Cookie     : csrftoken=RWlyflfXj8sWnvgIdNHGO27N9UooAtO9; expires=Sun, 26 Dec 2027 11:58:34 GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Lax; Secure
+[3/6] 安全 Cookie     : csrftoken=D0k9xx7pyHkvBn4ueAQLi4skgLqbU3H2; expires=Sun, 26 Dec 2027 12:38:19 GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Lax; Secure
 [4/6] 静态文件        : HTTPS /static/site.css -> 200  Content-Type=text/css  bytes=9211
-[5/6] 网关限速 429    : 连续 30 次 POST /accounts/login/ -> {403: 1, 429: 29}
-[6/6] 部署检查        : manage.py check --deploy -> System check identified no issues (0 silenced)
+[5/6] 网关限速 429    : 连续 30 次 POST /accounts/login/ -> {403: 4, 429: 26}
+[6/6] 部署检查        : check --deploy via python.exe (3.13.12)
+        -> System check identified no issues (0 silenced)
 ============================================================================
 结论: 6/6 生产部署验收全部通过（本机内网生产栈，Nginx 层已生效，未对外公网）
 ============================================================================
