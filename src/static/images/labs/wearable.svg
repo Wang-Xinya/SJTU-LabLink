@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 180" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#437d8d"/><stop offset="1" stop-color="#8fcabe"/></linearGradient></defs>
+<rect x="0" y="0" width="540" height="180" fill="url(#bg)" rx="0"/>
+<path fill="none" stroke="#fff2d8" stroke-width="5" d="M0 93h75l12-17 18 40 17-72 20 76 19-27h220l16-25 17 41 16-65 17 70 17-21h75"/><g transform="translate(270 90) rotate(12) scale(1)"><rect x="-45" y="-120" width="90" height="240" fill="#e88253" rx="9"/><rect x="-36" y="-120" width="72" height="240" fill="#b45445" rx="0"/><rect x="57" y="-18" width="13" height="29" fill="#172f4a" rx="6"/><rect x="-62" y="-66" width="124" height="132" fill="#172f4a" rx="25"/><rect x="-52" y="-56" width="104" height="112" fill="#12263d" rx="19"/><path fill="#e88253" d="M0 0Q-47-24-24-37-9-46 0-32 9-46 24-37 47-24 0 0"/><path fill="none" stroke="#77c3b0" stroke-width="5" d="M-40 15h18l8-14 12 32 11-36 12 18h19"/></g>
+<g transform="translate(94 32) rotate(0) scale(0.75)"><path fill="#ffca79" d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15"/></g>
+<g transform="translate(394 138) rotate(0) scale(1.1)"><path fill="#ffca79" d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15"/></g>
+
+</svg>

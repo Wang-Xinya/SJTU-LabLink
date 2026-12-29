@@ -95,6 +95,13 @@ class ApplicationAnswer(models.Model):
         return self.field_label_snapshot
 
 
+class ApplicationPDF(models.Model):
+    """One private PDF per file answer. Removed atomically with its draft answer."""
+
+    answer = models.OneToOneField(ApplicationAnswer, on_delete=models.CASCADE, related_name="pdf")
+    content = models.BinaryField(max_length=2 * 1024 * 1024)
+
+
 class ApplicationEvent(models.Model):
     """Immutable in the UI. A recipient also makes the event an in-app notice."""
 

@@ -1,5 +1,24 @@
 """Security response headers for production hardening."""
 
+from django.http import HttpResponse
+from django.utils.deprecation import MiddlewareMixin
+
+
+class UploadLimitMiddleware(MiddlewareMixin):
+    """Bound multipart bodies before CSRF middleware parses POST and FILES."""
+
+    def process_view(self, request, view_func, view_args, view_kwargs):
+        if request.content_type == "multipart/form-data":
+            applying = request.resolver_match.url_name == "apply_to_opportunity"
+            limit = (2304 if applying else 128) * 1024
+            try:
+                length = int(request.META.get("CONTENT_LENGTH") or 0)
+            except ValueError:
+                return HttpResponse("无效的请求长度。", status=400)
+            if length > limit:
+                return HttpResponse("请求内容过大。申请表中的 PDF 附件不能超过 2 MiB。", status=413)
+
+
 CSP_POLICY = "; ".join([
     "default-src 'self'",
     "script-src 'self'",

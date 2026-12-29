@@ -1,0 +1,22 @@
+{% extends "form.html" %}
+{% load illustrations %}
+{% block form_fields %}
+  {{ form.non_field_errors }}
+  <div class="art-picker">
+    <div class="heading-row">
+      <strong>实验室封面</strong>
+      <button type="button" class="button small secondary" data-open-art aria-haspopup="dialog">
+        {% include "icon.html" with name="edit" only %}更换封面
+      </button>
+    </div>
+    <img class="cover cover-preview" src="{{ form.instance|lab_cover_url }}" alt="实验室封面预览">
+    <div class="helptext" aria-live="polite"><strong data-cover-name></strong>保存后，同一实验室的所有导师共用此封面。</div>
+    {{ form.cover_key.errors }}
+    <input type="hidden" name="original_cover" value="{{ form.initial.cover_key }}">
+    {{ cover_lookup|json_script:"cover-lookup" }}
+    {% include "labs/art_picker.html" with field=form.cover_key automatic=automatic_cover folder="images/schools/" extension=".webp" only %}
+  </div>
+  {% for field in form %}
+    {% if field.name != "cover_key" %}<div>{{ field.as_field_group }}</div>{% endif %}
+  {% endfor %}
+{% endblock %}

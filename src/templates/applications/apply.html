@@ -5,8 +5,10 @@
 <section class="narrow">
   <h1>提交申请</h1>
   <p class="muted">{{ opportunity.title }} · {{ opportunity.lab.name }}</p>
-  <div class="paper detail"><p>草稿仅自己可见，不占名额。正式提交前请核对所有必填项，提交后不能编辑材料。</p>
-    <form method="post" class="form">
+  <div class="paper detail"><p class="notice">草稿仅自己可见，不占名额。正式提交前请核对所有必填项，提交后不能编辑材料。</p>
+    {% if form.has_pdf %}<p><a href="{% url 'application_pdf' draft.pk %}">下载草稿中的 PDF</a></p>{% endif %}
+    {% if form.is_multipart and form.errors %}<p class="notice">如果刚才选择了文件，请在修正后重新选择，再次提交。</p>{% endif %}
+    <form method="post" class="form" {% if form.is_multipart %}enctype="multipart/form-data"{% endif %}>
       {% csrf_token %}
       {% if draft %}
         <input type="hidden" name="draft_id" value="{{ draft.pk }}">
@@ -14,7 +16,7 @@
       {% endif %}
       {{ form.as_div }}
       <div class="actions">
-        <button class="button" type="submit" name="action" value="submit">确认提交申请</button>
+        <button class="button" type="submit" name="action" value="submit">{% include "icon.html" with name="send" only %}确认提交申请</button>
         <button class="button secondary" type="submit" name="action" value="save_draft" formnovalidate>保存草稿</button>
         <a href="{% url 'opportunity_detail' opportunity.pk %}">返回</a>
       </div>

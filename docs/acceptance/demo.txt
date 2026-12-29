@@ -1,7 +1,0 @@
-#1  v1  林同学  新建 → draft  占用 0/1
-#1  v2  林同学  draft → submitted  占用 0/1
-#1  v3  陈老师  submitted → under_review  占用 0/1
-#1  v4  陈老师  under_review → accepted  占用 1/1
-#1  v5  林同学  accepted → confirmed  占用 1/1
-#1  v6  林同学  confirmed → cancelled  占用 0/1
-管理员可查 6 条事件，未显示申请答案。

@@ -1,0 +1,37 @@
+{% load static %}
+<dialog class="art-dialog {% if avatar %}avatar-dialog{% else %}cover-dialog{% endif %}" aria-labelledby="art-title">
+  <div class="art-header heading-row">
+    <h2 class="section-heading" id="art-title">{% if avatar %}更换头像{% else %}更换实验室封面{% endif %}</h2>
+    <button class="close-art" type="button" data-cancel-art aria-label="关闭">{% include "icon.html" with name="close" only %}</button>
+  </div>
+  {% with suffix=extension|default:".svg" %}
+  <div class="art-grid" role="radiogroup" aria-labelledby="art-title">
+    {% for option in field %}
+      <label class="art-choice{% if forloop.first %} automatic-art{% endif %}">
+        {{ option.tag }}
+        {% if forloop.first %}
+          {% with key=automatic|stringformat:"s" %}
+            <img class="{% if avatar %}avatar{% else %}cover{% endif %}" src="{% static folder|add:key|add:suffix %}" alt="">
+          {% endwith %}
+          <span><strong>{% if avatar %}恢复默认头像{% else %}恢复自动匹配{% endif %}</strong>
+            <small>{% if avatar %}使用系统分配的头像{% else %}跟随所属学院，未匹配时使用校园夜景{% endif %}</small>
+          </span>
+        {% else %}
+          <img class="{% if avatar %}avatar{% else %}cover{% endif %}" src="{% static folder|add:option.data.value|add:suffix %}" alt="{% if avatar %}{{ option.choice_label }}{% endif %}"{% if not avatar %} loading="lazy"{% endif %}>
+          {% if not avatar %}<span>{{ option.choice_label }}</span>{% endif %}
+        {% endif %}
+        <i>{% include "icon.html" with name="check" only %}</i>
+      </label>
+    {% endfor %}
+  </div>
+  {% endwith %}
+  <div class="actions art-footer">
+    <button class="button secondary" type="button" data-cancel-art>取消</button>
+    {% if avatar %}
+      <button class="button" type="submit">保存头像</button>
+    {% else %}
+      <button class="button" type="button" data-use-cover>使用此封面</button>
+    {% endif %}
+  </div>
+</dialog>
+<script defer src="{% static 'art-picker.js' %}"></script>

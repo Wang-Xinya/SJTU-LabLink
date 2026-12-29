@@ -1,23 +1,40 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}申请表单配置{% endblock %}
 {% block content %}
 <p class="eyebrow"><a href="{% url 'opportunity_preview' item.pk %}">返回公告</a> / 导师工作台</p>
 <div class="heading-row"><div><h1>申请表单配置</h1><p class="muted">{{ item.title }}</p></div>
-{% if can_edit %}<a class="button" href="{% url 'opportunity_form_field_create' item.pk %}">添加字段</a>{% endif %}</div>
+{% if can_edit and fields|length < 20 %}<a class="button" href="{% url 'opportunity_form_field_create' item.pk %}">{% include "icon.html" with name="plus" only %}添加字段</a>{% endif %}</div>
 {% if can_edit %}
-<p class="muted">可配置最多 20 个字段。显示顺序越小越靠前；单选题每行填写一个选项。公告发布期间表单会锁定，关闭招生后可再次调整。</p>
+<p class="muted">最多 20 项，可包含一个 PDF 附件。拖动左侧手柄或点击上移、下移，调整后自动保存。发布期间表单锁定。</p>
 {% else %}
 <p class="notice">该公告当前为“{{ item.get_status_display }}”状态，申请表单只读。请先关闭招生后再修改。</p>
 {% endif %}
+{% if can_edit %}
+<form id="field-order" method="post" action="{% url 'opportunity_form_reorder' item.pk %}">
+  {% csrf_token %}
+  <input type="hidden" name="order" value="{{ order }}">
+  <input type="hidden" name="target">
+{% endif %}
 <div class="field-list">
 {% for field in fields %}
-  <article class="paper field-item">
-    <div class="heading-row"><div><p class="eyebrow">第 {{ forloop.counter }} 项 · 顺序 {{ field.position }}</p><h2>{{ field.label }}</h2></div><span class="badge">{{ field.get_field_type_display }} · {% if field.required %}必填{% else %}选填{% endif %}</span></div>
+  <article class="paper field-item" id="field-{{ field.pk }}" data-id="{{ field.pk }}">
+    {% if can_edit and fields|length > 1 %}<span class="grip" draggable="true" hidden title="拖动调整顺序" aria-hidden="true">⠿</span>{% endif %}
+    <div class="heading-row"><div><p class="eyebrow">第 {{ forloop.counter }} 项</p><h2>{{ field.label }}</h2></div><span class="badge">{{ field.get_field_type_display }} · {% if field.required %}必填{% else %}选填{% endif %}</span></div>
     {% if field.field_type == "single_choice" %}<ul class="option-list">{% for option in field.options %}<li>{{ option }}</li>{% endfor %}</ul>{% endif %}
-    {% if can_edit %}<div class="actions"><a href="{% url 'opportunity_form_field_edit' item.pk field.pk %}">编辑</a><a href="{% url 'opportunity_form_field_delete' item.pk field.pk %}">删除</a></div>{% endif %}
+    {% if can_edit %}<div class="actions">
+      {% if fields|length > 1 %}
+        <button type="submit" class="button small secondary" name="move" value="up:{{ field.pk }}" {% if forloop.first %}disabled{% endif %}>↑ 上移</button>
+        <button type="submit" class="button small secondary" name="move" value="down:{{ field.pk }}" {% if forloop.last %}disabled{% endif %}>↓ 下移</button>
+      {% endif %}
+      <a href="{% url 'opportunity_form_field_edit' item.pk field.pk %}">编辑</a><a href="{% url 'opportunity_form_field_delete' item.pk field.pk %}">删除</a></div>{% endif %}
   </article>
 {% empty %}
   <p class="empty">还没有配置申请字段。请至少添加一个字段后再发布公告。</p>
 {% endfor %}
 </div>
+{% if can_edit %}
+</form>
+<script src="{% static 'field-order.js' %}" defer></script>
+{% endif %}
 {% endblock %}

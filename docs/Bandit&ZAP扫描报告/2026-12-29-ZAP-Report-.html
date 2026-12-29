@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAP by Checkmarx Scanning Report</title>
+<link
+	href="2026-12-29-ZAP-Report-/normalize/normalize.css" rel="stylesheet">
+<link
+	href="2026-12-29-ZAP-Report-/themes/original/main.css" rel="stylesheet">
+<link
+	href="2026-12-29-ZAP-Report-/themes/original/colors.css" rel="stylesheet">
+</head>
+<body>
+	<header>
+		<h1>ZAP by Checkmarx Scanning Report</h1>
+		<p>
+			<span>Generated with</span> <a href="https://zaproxy.org"><img
+				src="2026-12-29-ZAP-Report-/zap32x32.png" alt="The ZAP logo" class="zap-logo">ZAP</a>
+			<span>on 周二 29 12月 2026, at 18:03:10</span>
+		</p>
+		<p>ZAP 版本：2.17.1</p>
+		<p>
+			ZAP by <a href="https://checkmarx.com/">Checkmarx</a>
+		</p>
+	</header>
+
+	<main>
+
+		<section id="contents" class="contents">
+			<h2>Contents</h2>
+			<nav>
+				<ol>
+					<li><a
+						href="#about-this-report">About This Report</a>
+						<ol>
+							
+							<li><a
+								href="#report-parameters">Report Parameters</a></li>
+						</ol></li>
+					<data-th-block>
+					<li><a
+						href="#summaries">Summaries</a>
+						<ol>
+							<li><a
+								href="#risk-confidence-counts">Alert Counts by Risk and Confidence</a></li>
+							<li><a
+								href="#site-risk-counts">Alert Counts by Site and Risk</a></li>
+							<li><a
+								href="#alert-type-counts">Alert Counts by Alert Type</a></li>
+							<li><a
+								href="#insights">Insights</a></li>
+						</ol></li>
+					<li><a
+						href="#alerts">Alerts</a>
+						<ol>
+							
+							 
+							 
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-1-confidence-3"><span>Risk</span>=<span
+									class="risk-level">低</span>, <span>Confidence</span>=<span
+									class="confidence-level">高</span> <span>(1)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-1-confidence-2"><span>Risk</span>=<span
+									class="risk-level">低</span>, <span>Confidence</span>=<span
+									class="confidence-level">中</span> <span>(1)</span></a></li>
+							
+							
+							  
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-0-confidence-3"><span>Risk</span>=<span
+									class="risk-level">信息提示</span>, <span>Confidence</span>=<span
+									class="confidence-level">高</span> <span>(1)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-0-confidence-2"><span>Risk</span>=<span
+									class="risk-level">信息提示</span>, <span>Confidence</span>=<span
+									class="confidence-level">中</span> <span>(1)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-0-confidence-1"><span>Risk</span>=<span
+									class="risk-level">信息提示</span>, <span>Confidence</span>=<span
+									class="confidence-level">低</span> <span>(1)</span></a></li>
+							  
+						</ol></li>
+					<li><a
+						href="#appendix">Appendix</a>
+						<ol>
+							<li><a
+								href="#alert-types">Alert Types</a></li>
+						</ol></li>
+					</data-th-block>
+				</ol>
+			</nav>
+		</section>
+
+		<section
+			id="about-this-report" class="about-this-report">
+			<h2>About This Report</h2>
+
+			
+
+			<section
+				id="report-parameters">
+				<h3>Report Parameters</h3>
+				<div class="report-parameters--container">
+					<h4>Contexts</h4>
+					
+					
+					<p>No contexts were selected, so all contexts were included by default.</p>
+					  
+
+					<h4>Sites</h4>
+					
+					<p>The following sites were included:</p>
+					<ul class="sites-list">
+						<li><span class="site">http://127.0.0.1:8000</span></li>
+					</ul>
+					
+					<p>(If no sites were selected, all sites were included by default.)</p>
+					<p>An included site must also be within one of the included contexts for its data to be included in the report.</p>
+
+					<h4>Risk levels</h4>
+					<p>
+						<span>Included</span>:
+						 
+						<span class="included-risk-codes"><span class="risk-level">高</span>, <span class="risk-level">中</span>, <span class="risk-level">低</span>, <span class="risk-level">信息提示</span></span>
+					</p>
+					<p>
+						<span>Excluded</span>:
+						 <span>None</span>
+						
+					</p>
+
+					<h4>Confidence levels</h4>
+					<p>
+						<span>Included</span>:
+						
+						
+						<span class="included-confidence-codes"><span class="confidence-level">用户已确认</span>, <span class="confidence-level">高</span>, <span class="confidence-level">中</span>, <span class="confidence-level">低</span></span>
+					</p>
+					<p>
+						<span>Excluded</span>:
+						
+						
+						<span class="included-confidence-codes"> <span class="confidence-level">用户已确认</span>, <span class="confidence-level">高</span>, <span class="confidence-level">中</span>, <span class="confidence-level">低</span>, <span class="confidence-level">误报</span></span>
+					</p>
+				</div>
+			</section>
+		</section>
+
+		
+		<section>
+			
+		</section>
+		
+		<section id="summaries" class="summaries">
+			<h2>Summaries</h2>
+
+			<section
+				id="risk-confidence-counts">
+				<h3>Alert Counts by Risk and Confidence</h3>
+				<table class="risk-confidence-counts-table">
+					<caption>
+						<p>This table shows the number of alerts for each level of risk and confidence included in the report.</p>
+						<p>(The percentages in brackets represent the count as a percentage of the total number of alerts included in the report, rounded to one decimal place.)</p>
+					</caption>
+					<colgroup>
+						<col>
+						<col>
+					</colgroup>
+					<colgroup>
+						<col
+							style="width: 14.0%"><col
+							style="width: 14.0%"><col
+							style="width: 14.0%"><col
+							style="width: 14.0%">
+						<col style="width: 14.0%">
+					</colgroup>
+					<thead>
+						<tr>
+							<td colspan="2" rowspan="2"></td>
+							<th scope="colgroup"
+								colspan="5">Confidence</th>
+						</tr>
+						<tr>
+							<th scope="col">用户已确认</th>
+							<th scope="col">高</th>
+							<th scope="col">中</th>
+							<th scope="col">低</th>
+							<th scope="col">Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="rowgroup"
+								rowspan="5">Risk</th>
+							<th scope="row">高</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span class="additional-info-percentages">(0.0%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">中</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span class="additional-info-percentages">(0.0%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">低</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(20.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(20.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>2</span><br> <span class="additional-info-percentages">(40.0%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">信息提示</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(20.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(20.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(20.0%)</span></td>
+							<td><span>3</span><br> <span class="additional-info-percentages">(60.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row">Total</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(40.0%)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(40.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(20.0%)</span></td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(100%)</span></td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section
+				id="site-risk-counts">
+				<h3>Alert Counts by Site and Risk</h3>
+				<table class="site-risk-counts-table">
+					<caption>
+						<p>This table shows, for each site for which one or more alerts were raised, the number of alerts raised at each risk level.</p>
+						<p>Alerts with a confidence level of &quot;False Positive&quot; have been excluded from these counts.</p>
+						<p>(The numbers in brackets are the number of alerts raised for the site at or above that risk level.)</p>
+					</caption>
+					<colgroup>
+						<col>
+						<col>
+					</colgroup>
+					<colgroup>
+						<col
+							style="width: 16.25%"><col
+							style="width: 16.25%"><col
+							style="width: 16.25%"><col
+							style="width: 16.25%">
+					</colgroup>
+					<thead>
+						<tr>
+							<td colspan="2" rowspan="2"></td>
+							<th scope="colgroup" colspan="4">Risk</th>
+						</tr>
+						<tr>
+							<th scope="col">
+								<span>高</span><br>  <span
+									class="additional-info-percentages">(= 高)</span>  
+							</th>
+							<th scope="col">
+								<span>中</span><br>   <span
+									class="additional-info-percentages">(&gt;= 中)</span> 
+							</th>
+							<th scope="col">
+								<span>低</span><br>   <span
+									class="additional-info-percentages">(&gt;= 低)</span> 
+							</th>
+							<th scope="col">
+								<span>信息提示</span><br>   <span
+									class="additional-info-percentages">(&gt;= 信息提示)</span> 
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="rowgroup"
+								rowspan="1">Site</th>
+							<th scope="row">http://127.0.0.1:8000</th>
+							
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(2)</span></td>
+							<td><span>3</span><br> <span
+								class="additional-info-percentages">(5)</span></td>
+							
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section
+				id="alert-type-counts">
+				<h3>Alert Counts by Alert Type</h3>
+				<table class="alert-type-counts-table">
+					<caption>
+						<p>This table shows the number of alerts of each alert type, together with the alert type&#39;s risk level.</p>
+						<p>(The percentages in brackets represent each count as a percentage, rounded to one decimal place, of the total number of alerts included in this report.)</p>
+					</caption>
+					<thead>
+						<tr>
+							<th scope="col">Alert type</th>
+							<th scope="col">Risk</th>
+							<th scope="col">Count</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-0">Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</a></th>
+							<td class="risk-level">低</td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(100.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-1">X-Content-Type-Options Header Missing</a></th>
+							<td class="risk-level">低</td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(100.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-2">User Controllable HTML Element Attribute (Potential XSS)</a></th>
+							<td class="risk-level">信息提示</td>
+							<td><span>8</span><br> <span
+								class="additional-info-percentages">(160.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-3">会话管理响应已确定</a></th>
+							<td class="risk-level">信息提示</td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(100.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-4">身份验证请求已确定</a></th>
+							<td class="risk-level">信息提示</td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(40.0%)</span></td>
+						</tr>
+					</tbody>
+					<tfoot>
+						<tr>
+							<th scope="row">Total</th>
+							<td></td>
+							<td>5</td>
+						</tr>
+					</tfoot>
+				</table>
+			</section>
+			
+			<section
+				id="insights">
+				<h3 class="left-header">Insights</h3>
+				
+				<table class="insights-table">
+						<caption>
+						<p>This table shows information that is likely to be very relevant to you, but which is not related to vulnerabilities, or potentially even related to the application in question.</p>
+					</caption>
+					<thead>
+					<tr>
+						<th scope="col">Level</th>
+						<th scope="col">原因</th>
+						<th scope="col">Site</th>
+						<th scope="col">说明</th>
+						<th scope="col">Statistic</th>
+					</tr>
+					</thead>
+					<tbody>
+					
+						<tr>
+						<td class="risk-2">
+							<div>中</div>
+						</td>
+						<td>
+							<div>Exceeded High</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 4xx</div>
+						</td>
+						<td align="center">
+							<div>63 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-1">
+							<div>低</div>
+						</td>
+						<td>
+							<div>警告</div>
+						</td>
+						<td>
+							<div></div>
+						</td>
+						<td>
+							<div>ZAP errors logged - see the zap.log file for details</div>
+						</td>
+						<td align="center">
+							<div>7   </div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-1">
+							<div>低</div>
+						</td>
+						<td>
+							<div>警告</div>
+						</td>
+						<td>
+							<div></div>
+						</td>
+						<td>
+							<div>ZAP warnings logged - see the zap.log file for details</div>
+						</td>
+						<td align="center">
+							<div>5   </div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>信息。</div>
+						</td>
+						<td>
+							<div>信息提示</div>
+						</td>
+						<td>
+							<div></div>
+						</td>
+						<td>
+							<div>Percentage of network failures</div>
+						</td>
+						<td align="center">
+							<div>1 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>信息。</div>
+						</td>
+						<td>
+							<div>信息提示</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 2xx</div>
+						</td>
+						<td align="center">
+							<div>23 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>信息。</div>
+						</td>
+						<td>
+							<div>信息提示</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 3xx</div>
+						</td>
+						<td align="center">
+							<div>12 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>信息。</div>
+						</td>
+						<td>
+							<div>信息提示</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type image/svg+xml</div>
+						</td>
+						<td align="center">
+							<div>11 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>信息。</div>
+						</td>
+						<td>
+							<div>信息提示</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type image/webp</div>
+						</td>
+						<td align="center">
+							<div>8 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>信息。</div>
+						</td>
+						<td>
+							<div>信息提示</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/html</div>
+						</td>
+						<td align="center">
+							<div>78 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>信息。</div>
+						</td>
+						<td>
+							<div>信息提示</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/javascript</div>
+						</td>
+						<td align="center">
+							<div>1 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>信息。</div>
+						</td>
+						<td>
+							<div>信息提示</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with method GET</div>
+						</td>
+						<td align="center">
+							<div>94 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>信息。</div>
+						</td>
+						<td>
+							<div>信息提示</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with method POST</div>
+						</td>
+						<td align="center">
+							<div>5 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>信息。</div>
+						</td>
+						<td>
+							<div>信息提示</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Count of total endpoints</div>
+						</td>
+						<td align="center">
+							<div>79   </div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>信息。</div>
+						</td>
+						<td>
+							<div>信息提示</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of slow responses</div>
+						</td>
+						<td align="center">
+							<div>1 %</div>
+						</td>
+						</tr>
+					
+					</tbody>
+				</table>
+			</section>
+		</section>
+
+		<section id="alerts" class="alerts">
+			<h2>Alerts</h2>
+			<ol>
+				
+				 
+				 
+				 
+				
+				
+				<li id="alerts--risk-1-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">低</span>, <span>Confidence</span>=<span
+							class="confidence-level">高</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://127.0.0.1:8000</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-0">Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://127.0.0.1:8000/static/images/avatars/18.svg</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_QA_STD = </span>
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://www.zaproxy.org/docs/desktop/addons/common-library/alerttags/#systemic">SYSTEMIC</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.github.io/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+				<li>
+					<span><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server/">WSTG-v42-INFO-02</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/497.html">CWE-497</a></span> 
+				</li>
+				<li>
+					<span><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/">OWASP_2025_A02</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The web/application server is leaking version information via the &quot;Server&quot; HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (290 bytes)</summary>
+				
+				<pre><code>GET http://127.0.0.1:8000/static/images/avatars/18.svg HTTP/1.1
+host: 127.0.0.1:8000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://127.0.0.1:8000/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (239 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 10:00:16 GMT
+Server: WSGIServer/0.2 CPython/3.13.5
+Content-Type: image/svg+xml
+Content-Length: 660
+Content-Disposition: inline; filename=&quot;18.svg&quot;
+Last-Modified: Mon, 28 Dec 2026 06:14:52 GMT
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (660 bytes)</summary>
+				
+				<pre><code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 48 48&quot;&gt;
+  &lt;rect width=&quot;48&quot; height=&quot;48&quot; fill=&quot;#deead6&quot;/&gt;
+  &lt;path fill=&quot;#243040&quot; d=&quot;M8 36Q4 5 23 4Q43 2 40 36Z&quot;/&gt;
+  &lt;path fill=&quot;#3a654e&quot; d=&quot;M3 48Q4 34 24 33T45 48&quot;/&gt;
+  &lt;path fill=&quot;#fff&quot; d=&quot;M16 34L24 48L32 34Z&quot;/&gt;
+  &lt;path fill=&quot;#f4bc94&quot; d=&quot;M20 29h8v7l-4 4-4-4Z&quot;/&gt;
+  &lt;path fill=&quot;#ffd4af&quot; d=&quot;M12 17Q15 15 17 10Q24 17 36 16V22Q35 33 24 33T12 22Z&quot;/&gt;
+  &lt;path d=&quot;M18 20v2m12-2v2m-9 5q3 3 6 0&quot; stroke=&quot;#442e32&quot; stroke-linecap=&quot;round&quot; stroke-width=&quot;1.5&quot; fill=&quot;none&quot;/&gt;
+  &lt;g stroke=&quot;#344054&quot; stroke-width=&quot;1.3&quot; fill=&quot;none&quot;&gt;&lt;circle cx=&quot;18&quot; cy=&quot;21&quot; r=&quot;4.5&quot;/&gt;&lt;circle cx=&quot;30&quot; cy=&quot;21&quot; r=&quot;4.5&quot;/&gt;&lt;path d=&quot;M22 21h4&quot;/&gt;&lt;/g&gt;
+&lt;/svg&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>WSGIServer/0.2 CPython/3.13.5</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress the &quot;Server&quot; header or provide generic details.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-1-confidence-2">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">低</span>, <span>Confidence</span>=<span
+							class="confidence-level">中</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://127.0.0.1:8000</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-1">X-Content-Type-Options Header Missing</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://127.0.0.1:8000/static/images/avatars/17.svg</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_QA_STD = </span>
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://www.zaproxy.org/docs/desktop/addons/common-library/alerttags/#systemic">SYSTEMIC</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/693.html">CWE-693</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.github.io/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+				<li>
+					<span><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/">OWASP_2025_A02</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to &#39;nosniff&#39;. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p>
+
+<p>At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (290 bytes)</summary>
+				
+				<pre><code>GET http://127.0.0.1:8000/static/images/avatars/17.svg HTTP/1.1
+host: 127.0.0.1:8000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://127.0.0.1:8000/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (239 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 10:00:16 GMT
+Server: WSGIServer/0.2 CPython/3.13.5
+Content-Type: image/svg+xml
+Content-Length: 517
+Content-Disposition: inline; filename=&quot;17.svg&quot;
+Last-Modified: Mon, 28 Dec 2026 06:14:52 GMT
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (517 bytes)</summary>
+				
+				<pre><code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 48 48&quot;&gt;
+  &lt;rect width=&quot;48&quot; height=&quot;48&quot; fill=&quot;#f6dedf&quot;/&gt;
+  &lt;path fill=&quot;#502f33&quot; d=&quot;M10 24Q5 3 24 4Q42 3 37 25Z&quot;/&gt;
+  &lt;path fill=&quot;#8b3748&quot; d=&quot;M3 48Q4 34 24 33T45 48&quot;/&gt;
+  &lt;path fill=&quot;#fff&quot; d=&quot;M16 34L24 48L32 34Z&quot;/&gt;
+  &lt;path fill=&quot;#f4bc94&quot; d=&quot;M20 29h8v7l-4 4-4-4Z&quot;/&gt;
+  &lt;path fill=&quot;#f4c19b&quot; d=&quot;M12 17Q20 17 25 10Q30 15 36 16V22Q35 33 24 33T12 22Z&quot;/&gt;
+  &lt;path d=&quot;M18 20v2m12-2v2m-9 5q3 3 6 0&quot; stroke=&quot;#442e32&quot; stroke-linecap=&quot;round&quot; stroke-width=&quot;1.5&quot; fill=&quot;none&quot;/&gt;
+&lt;/svg&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>x-content-type-options</code></pre></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to &#39;nosniff&#39; for all web pages.</p>
+
+<p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				
+				  
+				 
+				
+				
+				<li id="alerts--risk-0-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">信息提示</span>, <span>Confidence</span>=<span
+							class="confidence-level">高</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://127.0.0.1:8000</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-4">身份验证请求已确定</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">POST http://127.0.0.1:8000/accounts/login/?next=/opportunities/19/</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>给定的请求已被确定为身份验证请求。 “其他信息”字段包含一组 键=值 行，该行识别任何相关字段。 如果请求是在具有身份验证方法设置为“自动检测”的上下文中，则此规则将更改身份验证以匹配已确定的请求。</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>userParam=username</p>
+
+<p>userValue=ZAP</p>
+
+<p>passwordParam=password</p>
+
+<p>referer=http://127.0.0.1:8000/accounts/login/?next=/opportunities/19/</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (463 bytes)</summary>
+				
+				<pre><code>POST http://127.0.0.1:8000/accounts/login/?next=/opportunities/19/ HTTP/1.1
+host: 127.0.0.1:8000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+content-type: application/x-www-form-urlencoded
+referer: http://127.0.0.1:8000/accounts/login/?next=/opportunities/19/
+content-length: 140
+Cookie: csrftoken=4AC2yPNtUusb45F2W12fFZq5gU2oMYvy
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (140 bytes)</summary>
+				
+				<pre><code>csrfmiddlewaretoken=pEfv7qUqUqdK7kWIYla7R8iz0F06DhAt0WrTdkHGRPIPnqJ4lFqcpsqtLk9pYJj5&amp;username=ZAP&amp;password=ZAP&amp;next=%2Fopportunities%2F19%2F</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (470 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 403 Forbidden
+Date: Tue, 29 Dec 2026 10:00:16 GMT
+Content-Type: text/html; charset=utf-8
+Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;none&#39;; form-action &#39;self&#39;
+Server: LabLink
+X-Frame-Options: DENY
+Content-Length: 2498
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (2498 bytes)</summary>
+				
+				<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=utf-8&quot;&gt;
+  &lt;meta name=&quot;robots&quot; content=&quot;NONE,NOARCHIVE&quot;&gt;
+  &lt;title&gt;403 Forbidden&lt;/title&gt;
+  &lt;style&gt;
+    html * { padding:0; margin:0; }
+    body * { padding:10px 20px; }
+    body * * { padding:0; }
+    body { font-family: sans-serif; background:#eee; color:#000; }
+    body&gt;div { border-bottom:1px solid #ddd; }
+    h1 { font-weight:normal; margin-bottom:.4em; }
+    h1 span { font-size:60%; color:#666; font-weight:normal; }
+    #info { background:#f6f6f6; }
+    #info ul { margin: 0.5em 4em; }
+    #info p, #summary p { padding-top:10px; }
+    #summary { background: #ffc; }
+    #explanation { background:#eee; border-bottom: 0px none; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;summary&quot;&gt;
+  &lt;h1&gt;禁止访问 &lt;span&gt;(403)&lt;/span&gt;&lt;/h1&gt;
+  &lt;p&gt;CSRF验证失败. 请求被中断.&lt;/p&gt;
+
+
+&lt;/div&gt;
+
+&lt;div id=&quot;info&quot;&gt;
+  &lt;h2&gt;Help&lt;/h2&gt;
+    
+    &lt;p&gt;Reason given for failure:&lt;/p&gt;
+    &lt;pre&gt;
+    CSRF token from POST incorrect.
+    &lt;/pre&gt;
+    
+
+  &lt;p&gt;In general, this can occur when there is a genuine Cross Site Request Forgery, or when
+  &lt;a
+  href=&quot;https://docs.djangoproject.com/en/5.2/ref/csrf/&quot;&gt;Django’s
+  CSRF mechanism&lt;/a&gt; has not been used correctly.  For POST forms, you need to
+  ensure:&lt;/p&gt;
+
+  &lt;ul&gt;
+    &lt;li&gt;Your browser is accepting cookies.&lt;/li&gt;
+
+    &lt;li&gt;The view function passes a &lt;code&gt;request&lt;/code&gt; to the template’s &lt;a
+    href=&quot;https://docs.djangoproject.com/en/5.2/topics/templates/#django.template.backends.base.Template.render&quot;&gt;&lt;code&gt;render&lt;/code&gt;&lt;/a&gt;
+    method.&lt;/li&gt;
+
+    &lt;li&gt;In the template, there is a &lt;code&gt;{% csrf_token
+    %}&lt;/code&gt; template tag inside each POST form that
+    targets an internal URL.&lt;/li&gt;
+
+    &lt;li&gt;If you are not using &lt;code&gt;CsrfViewMiddleware&lt;/code&gt;, then you must use
+    &lt;code&gt;csrf_protect&lt;/code&gt; on any views that use the &lt;code&gt;csrf_token&lt;/code&gt;
+    template tag, as well as those that accept the POST data.&lt;/li&gt;
+
+    &lt;li&gt;The form has a valid CSRF token. After logging in in another browser
+    tab or hitting the back button after a login, you may need to reload the
+    page with the form, because the token is rotated after a login.&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;p&gt;You’re seeing the help section of this page because you have &lt;code&gt;DEBUG =
+  True&lt;/code&gt; in your Django settings file. Change that to &lt;code&gt;False&lt;/code&gt;,
+  and only the initial error message will be displayed.  &lt;/p&gt;
+
+  &lt;p&gt;You can customize this page using the CSRF_FAILURE_VIEW setting.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>username</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>password</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>这是一个信息提示警报而不是漏洞，因此没有需要修复的地方。</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-0-confidence-2">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">信息提示</span>, <span>Confidence</span>=<span
+							class="confidence-level">中</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://127.0.0.1:8000</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-3">会话管理响应已确定</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://127.0.0.1:8000/accounts/login/</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>给定的响应已被确定为包含会话管理令牌。 “其他信息”字段包含一组可以在基于Header的会话管理方法中使用的Header令牌。 如果请求是在具有“自动检测”的会话管理方法的上下文中，则此规则将更改会话管理以使用已确定的令牌。</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>cookie:csrftoken</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (277 bytes)</summary>
+				
+				<pre><code>GET http://127.0.0.1:8000/accounts/login/ HTTP/1.1
+host: 127.0.0.1:8000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://127.0.0.1:8000/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (734 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 10:00:15 GMT
+Content-Type: text/html; charset=utf-8
+Expires: Tue, 29 Dec 2026 10:00:15 GMT
+Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private
+Vary: Cookie
+Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;none&#39;; form-action &#39;self&#39;
+Server: LabLink
+X-Frame-Options: DENY
+Content-Length: 2091
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: csrftoken=QHbU28B3izeyO5HwfVg5pRZ3jcQFOMBY; expires=Tue, 28 Dec 2027 10:00:15 GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Lax
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (2091 bytes)</summary>
+				
+				<pre><code>
+&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;登录 · SJTU LabLink&lt;/title&gt;
+  &lt;link rel=&quot;icon&quot; href=&quot;/static/images/mark.svg&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/site.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a class=&quot;skip&quot; href=&quot;#main&quot;&gt;跳到正文&lt;/a&gt;
+  &lt;header class=&quot;top&quot;&gt;&lt;div class=&quot;wrap masthead&quot;&gt;
+    &lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;&lt;img src=&quot;/static/images/mark.svg&quot; alt=&quot;&quot; width=&quot;34&quot; height=&quot;34&quot;&gt;&lt;span&gt;SJTU LabLink&lt;/span&gt;&lt;/a&gt;
+    
+    &lt;nav aria-label=&quot;主导航&quot;&gt;
+      &lt;a href=&quot;/&quot; &gt;首页&lt;/a&gt;
+      &lt;a href=&quot;/opportunities/&quot; &gt;招生公告&lt;/a&gt;
+      &lt;a href=&quot;/advisors/&quot; &gt;导师&lt;/a&gt;
+      &lt;a href=&quot;/labs/&quot; &gt;实验室&lt;/a&gt;
+    &lt;/nav&gt;
+    
+    &lt;div class=&quot;account&quot;&gt;
+    
+      &lt;a href=&quot;/accounts/login/&quot;&gt;登录&lt;/a&gt;
+      &lt;a class=&quot;button small&quot; href=&quot;/accounts/register/&quot;&gt;注册&lt;/a&gt;
+    
+    &lt;/div&gt;
+  &lt;/div&gt;&lt;/header&gt;
+  &lt;main class=&quot;wrap&quot; id=&quot;main&quot;&gt;
+    
+    
+&lt;div class=&quot;login-layout paper&quot;&gt;
+  &lt;div class=&quot;login-art&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;strong&gt;SJTU LabLink&lt;/strong&gt;
+    &lt;p&gt;本科生实验室双选平台&lt;/p&gt;
+  &lt;/div&gt;
+&lt;section class=&quot;login-panel&quot;&gt;
+  &lt;h1&gt;登录 LabLink&lt;/h1&gt;
+  
+  &lt;form class=&quot;form&quot; method=&quot;post&quot;&gt;
+    &lt;input type=&quot;hidden&quot; name=&quot;csrfmiddlewaretoken&quot; value=&quot;90rJqpmyI4LFDEixskLd59qdJnD5nHcKPxstinNrQtP3hzPTx5R8kQf6SpjA1jDy&quot;&gt;
+    &lt;div&gt;
+    &lt;label for=&quot;id_username&quot;&gt;用户名:&lt;/label&gt;
+
+
+
+&lt;input type=&quot;text&quot; name=&quot;username&quot; autofocus autocapitalize=&quot;none&quot; autocomplete=&quot;username&quot; maxlength=&quot;150&quot; required id=&quot;id_username&quot;&gt;
+    
+&lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;label for=&quot;id_password&quot;&gt;密码:&lt;/label&gt;
+
+
+
+&lt;input type=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;current-password&quot; required id=&quot;id_password&quot;&gt;
+    
+      
+    
+&lt;/div&gt;
+    
+    &lt;button class=&quot;button&quot; type=&quot;submit&quot;&gt;登录&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p class=&quot;muted&quot;&gt;还没有账号？ &lt;a href=&quot;/accounts/register/&quot;&gt;注册账号&lt;/a&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;/div&gt;
+
+  &lt;/main&gt;
+  &lt;footer class=&quot;foot&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;strong&gt;SJTU LabLink&lt;/strong&gt;&lt;span&gt;本科生科研实验室双选与导师匹配平台 · 课程项目&lt;/span&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>csrftoken</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>csrftoken</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>这是一个信息提示警报而不是漏洞，因此没有需要修复的地方。</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-0-confidence-1">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">信息提示</span>, <span>Confidence</span>=<span
+							class="confidence-level">低</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://127.0.0.1:8000</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-2">User Controllable HTML Element Attribute (Potential XSS)</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://127.0.0.1:8000/accounts/login/?next=/opportunities/14/</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://top10.owasp.org/2025/A05_2025-Injection/">OWASP_2025_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.github.io/www-project-top-ten/2017/A1_2017-Injection.html">OWASP_2017_A01</a></span> 
+				</li>
+				<li>
+					<span><a href="https://top10.owasp.org/2021/A03_2021-Injection/">OWASP_2021_A03</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/20.html">CWE-20</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p>
+
+<p>http://127.0.0.1:8000/accounts/login/?next=/opportunities/14/</p>
+
+<p>appears to include user input in:</p>
+
+<p>a(n) [input] tag [value] attribute</p>
+
+<p>The user input found was:</p>
+
+<p>next=/opportunities/14/</p>
+
+<p>The user-controlled value was:</p>
+
+<p>/opportunities/14/</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (318 bytes)</summary>
+				
+				<pre><code>GET http://127.0.0.1:8000/accounts/login/?next=/opportunities/14/ HTTP/1.1
+host: 127.0.0.1:8000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://127.0.0.1:8000/opportunities/14/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (734 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 10:00:16 GMT
+Content-Type: text/html; charset=utf-8
+Expires: Tue, 29 Dec 2026 10:00:15 GMT
+Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private
+Vary: Cookie
+Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;none&#39;; form-action &#39;self&#39;
+Server: LabLink
+X-Frame-Options: DENY
+Content-Length: 2151
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: csrftoken=ohlHBuu8Ctlo8YirDkEQb7tsG6HqYxaw; expires=Tue, 28 Dec 2027 10:00:15 GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Lax
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (2151 bytes)</summary>
+				
+				<pre><code>
+&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;登录 · SJTU LabLink&lt;/title&gt;
+  &lt;link rel=&quot;icon&quot; href=&quot;/static/images/mark.svg&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/site.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a class=&quot;skip&quot; href=&quot;#main&quot;&gt;跳到正文&lt;/a&gt;
+  &lt;header class=&quot;top&quot;&gt;&lt;div class=&quot;wrap masthead&quot;&gt;
+    &lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;&lt;img src=&quot;/static/images/mark.svg&quot; alt=&quot;&quot; width=&quot;34&quot; height=&quot;34&quot;&gt;&lt;span&gt;SJTU LabLink&lt;/span&gt;&lt;/a&gt;
+    
+    &lt;nav aria-label=&quot;主导航&quot;&gt;
+      &lt;a href=&quot;/&quot; &gt;首页&lt;/a&gt;
+      &lt;a href=&quot;/opportunities/&quot; &gt;招生公告&lt;/a&gt;
+      &lt;a href=&quot;/advisors/&quot; &gt;导师&lt;/a&gt;
+      &lt;a href=&quot;/labs/&quot; &gt;实验室&lt;/a&gt;
+    &lt;/nav&gt;
+    
+    &lt;div class=&quot;account&quot;&gt;
+    
+      &lt;a href=&quot;/accounts/login/&quot;&gt;登录&lt;/a&gt;
+      &lt;a class=&quot;button small&quot; href=&quot;/accounts/register/&quot;&gt;注册&lt;/a&gt;
+    
+    &lt;/div&gt;
+  &lt;/div&gt;&lt;/header&gt;
+  &lt;main class=&quot;wrap&quot; id=&quot;main&quot;&gt;
+    
+    
+&lt;div class=&quot;login-layout paper&quot;&gt;
+  &lt;div class=&quot;login-art&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;strong&gt;SJTU LabLink&lt;/strong&gt;
+    &lt;p&gt;本科生实验室双选平台&lt;/p&gt;
+  &lt;/div&gt;
+&lt;section class=&quot;login-panel&quot;&gt;
+  &lt;h1&gt;登录 LabLink&lt;/h1&gt;
+  
+  &lt;form class=&quot;form&quot; method=&quot;post&quot;&gt;
+    &lt;input type=&quot;hidden&quot; name=&quot;csrfmiddlewaretoken&quot; value=&quot;DnhLRRoTZKDYpcPBPkIDEXO77bO3J7CcRusiibIRr3Ocn0XSiucjFU7pD7ljxuCy&quot;&gt;
+    &lt;div&gt;
+    &lt;label for=&quot;id_username&quot;&gt;用户名:&lt;/label&gt;
+
+
+
+&lt;input type=&quot;text&quot; name=&quot;username&quot; autofocus autocapitalize=&quot;none&quot; autocomplete=&quot;username&quot; maxlength=&quot;150&quot; required id=&quot;id_username&quot;&gt;
+    
+&lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;label for=&quot;id_password&quot;&gt;密码:&lt;/label&gt;
+
+
+
+&lt;input type=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;current-password&quot; required id=&quot;id_password&quot;&gt;
+    
+      
+    
+&lt;/div&gt;
+    &lt;input type=&quot;hidden&quot; name=&quot;next&quot; value=&quot;/opportunities/14/&quot;&gt;
+    &lt;button class=&quot;button&quot; type=&quot;submit&quot;&gt;登录&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p class=&quot;muted&quot;&gt;还没有账号？ &lt;a href=&quot;/accounts/register/&quot;&gt;注册账号&lt;/a&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;/div&gt;
+
+  &lt;/main&gt;
+  &lt;footer class=&quot;foot&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;strong&gt;SJTU LabLink&lt;/strong&gt;&lt;span&gt;本科生科研实验室双选与导师匹配平台 · 课程项目&lt;/span&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>next</code></pre></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				  
+			</ol>
+		</section>
+
+		<section id="appendix" class="appendix">
+			<h2>Appendix</h2>
+
+			<section id="alert-types" class="alert-types">
+				<h3>Alert Types</h3>
+				<p class="alert-types-intro">This section contains additional information on the types of alerts in the report.</p>
+				<ol>
+					<li
+						id="alert-type-0">
+						<h4>Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10036/">HTTP Server Response Header</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/497.html">497</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>13</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://httpd.apache.org/docs/current/mod/core.html#servertokens">https://httpd.apache.org/docs/current/mod/core.html#servertokens</a></li>
+										<li><a
+											href="https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)">https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)</a></li>
+										<li><a
+											href="https://www.troyhunt.com/shhh-dont-let-your-response-headers/">https://www.troyhunt.com/shhh-dont-let-your-response-headers/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-1">
+						<h4>X-Content-Type-Options Header Missing</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10021/">X-Content-Type-Options Header Missing</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>15</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)">https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</a></li>
+										<li><a
+											href="https://owasp.org/www-community/Security_Headers">https://owasp.org/www-community/Security_Headers</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-2">
+						<h4>User Controllable HTML Element Attribute (Potential XSS)</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10031/">User Controllable HTML Element Attribute (Potential XSS)</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/20.html">20</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>20</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-3">
+						<h4>会话管理响应已确定</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10112/">会话管理响应已确定</a>)
+									</span>   
+								</td>
+							</tr>
+							
+							
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-4">
+						<h4>身份验证请求已确定</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10111/">身份验证请求已确定</a>)
+									</span>   
+								</td>
+							</tr>
+							
+							
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+				</ol>
+			</section>
+		</section>
+		 
+	</main>
+</body>
+</html>
+
+
+

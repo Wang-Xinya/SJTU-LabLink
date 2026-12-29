@@ -1,0 +1,17 @@
+<ol class="paper application-steps" aria-label="申请进度">
+  {% for status, phase in steps %}
+    <li class="step {{ phase }} step-{{ status.value }}" {% if phase == 'current' %}aria-current="step"{% endif %}>
+      <span class="node">
+        {% if phase == 'done' or status.value == 'confirmed' and phase == 'current' %}{% include "icon.html" with name="check" only %}
+        {% elif status.value == 'rejected' or status.value == 'cancelled' or status.value == 'withdrawn' %}{% include "icon.html" with name="close" only %}
+        {% else %}{{ forloop.counter }}{% endif %}
+      </span>
+      {% if phase == 'done' and status.value == 'under_review' %}导师审核
+      {% elif phase != 'future' %}{{ status.label }}
+      {% elif status.value == 'submitted' %}提交申请
+      {% elif status.value == 'under_review' %}导师审核
+      {% elif status.value == 'accepted' %}拟接收
+      {% else %}双选确认{% endif %}
+    </li>
+  {% endfor %}
+</ol>

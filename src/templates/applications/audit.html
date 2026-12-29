@@ -4,19 +4,19 @@
 <p class="eyebrow">平台管理</p><h1>申请审计</h1>
 {% include "accounts/nav.html" %}
 <p class="muted">按操作时间倒序排列。名额变化表示占用席位的增减。越权访问与公告总名额调整见<a href="{% url 'audit_list' %}">审计记录</a>。</p>
-<form class="filters" method="get">{{ filters.as_div }}<button class="button" type="submit">筛选事件</button></form>
+<form class="paper filters" method="get">{{ filters.as_div }}<button class="button" type="submit">{% include "icon.html" with name="filter" only %}筛选事件</button></form>
 <div class="table-wrap"><table>
 <thead><tr><th>时间（北京时间）</th><th>申请 / 学生</th><th>公告</th><th>操作人</th><th>状态变化</th><th>名额变化</th><th>原因或说明</th></tr></thead>
 <tbody>
 {% for event in page_obj %}
 <tr>
-  <td>{{ event.created_at|date:"Y-m-d H:i:s" }}</td>
-  <td><a href="?application={{ event.application_id }}">#{{ event.application_id }}</a> {{ event.application.student.username }}</td>
-  <td>#{{ event.application.opportunity_id }} {{ event.application.opportunity.title }}</td>
-  <td>{{ event.actor.username|default:"—" }}</td>
-  <td>{{ event.get_from_status_display|default:"新建" }} → {{ event.get_to_status_display }}</td>
-  <td>{% if event.slot_delta > 0 %}+{% endif %}{{ event.slot_delta }}</td>
-  <td>{{ event.note|default:"—" }}</td>
+  <td data-label="北京时间"><div>{{ event.created_at|date:"Y-m-d H:i:s" }}</div></td>
+  <td data-label="申请 / 学生"><div><a href="?application={{ event.application_id }}">#{{ event.application_id }}</a> {{ event.application.student.username }}</div></td>
+  <td data-label="公告"><div>#{{ event.application.opportunity_id }} {{ event.application.opportunity.title }}</div></td>
+  <td data-label="操作人"><div>{{ event.actor.username|default:"—" }}</div></td>
+  <td data-label="状态变化"><div>{{ event.get_from_status_display|default:"新建" }} → {{ event.get_to_status_display }}</div></td>
+  <td data-label="名额变化"><div>{% if event.slot_delta > 0 %}+{% endif %}{{ event.slot_delta }}</div></td>
+  <td data-label="原因或说明"><div>{{ event.note|default:"—" }}</div></td>
 </tr>
 {% empty %}<tr><td colspan="7">暂无符合条件的事件。</td></tr>{% endfor %}
 </tbody></table></div>

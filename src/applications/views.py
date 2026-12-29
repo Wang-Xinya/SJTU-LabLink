@@ -7,7 +7,7 @@ from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db import DatabaseError, IntegrityError
 from django.db.models import Q
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
@@ -17,8 +17,9 @@ from accounts.models import AuditEvent, User
 from opportunities.models import Opportunity
 
 from . import services
+from .attachments import saved_pdf
 from .forms import DynamicApplicationForm, AuditFilter, InboxFilter
-from .models import Application, ApplicationEvent
+from .models import Application, ApplicationEvent, ApplicationPDF
 
 FORM_POST_LIMIT = 30
 FORM_POST_WINDOW = 60
@@ -77,7 +78,7 @@ def apply_to_opportunity(request, pk):
         return response
     item = get_object_or_404(Opportunity.objects.public().open().with_byline(), pk=pk)
     if request.method == "POST":
-        app, form, changed = services.save_form(request.user, pk, request.POST)
+        app, form, changed = services.save_form(request.user, pk, request.POST, request.FILES)
         if form is None:
             if changed:
                 messages.success(request, "草稿已保存。" if not app.submitted_at else "申请已成功提交。")
@@ -88,6 +89,7 @@ def apply_to_opportunity(request, pk):
         app = services.active_for(request.user, item).first()
         if app and app.status != Application.Status.DRAFT:
             return redirect("application_detail", pk=app.pk)
+        services.require_unmatched(request.user.pk)
         if not app and services.occupied(item) >= item.slots:
             raise services.Conflict(services.FULL)
         fields = list(item.form_fields.all())
@@ -95,10 +97,26 @@ def apply_to_opportunity(request, pk):
             messages.info(request, "该公告暂未配置申请表单，暂时无法提交申请。")
             return redirect("opportunity_detail", pk=pk)
         initial = {f"field_{a.form_field_id}": a.answer_text for a in app.answers.all()} if app else {}
-        form = DynamicApplicationForm(fields, initial=initial)
+        form = DynamicApplicationForm(fields, initial=initial, saved=saved_pdf(app))
     return render(request, "applications/apply.html", {
         "opportunity": item, "form": form, "draft": app,
     })
+
+
+@require_safe
+@login_required
+@never_cache
+@workflow_errors
+def download_pdf(request, pk):
+    attachment = get_object_or_404(
+        ApplicationPDF.objects.filter(answer__application__in=services.visible_to(request.user)),
+        answer__application_id=pk, answer__field_type_snapshot="pdf",
+    )
+    response = HttpResponse(attachment.content, content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename="application-{pk}.pdf"'
+    response["Content-Security-Policy"] = "default-src 'none'; sandbox"
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
 
 
 def _inbox(request, advisor):
@@ -169,6 +187,7 @@ def application_detail(request, pk):
     ]
     return render(request, "applications/detail.html", {
         "application": app, "advisor": advisor, "events": events, "actions": actions,
+        "match_id": services.confirmed_match_id(app.student_id) if app.status == Application.Status.DRAFT else None,
         "available": app.opportunity.slots - services.occupied(app.opportunity),
     })
 

@@ -4,16 +4,21 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import F, Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 from django.views.generic import DetailView, ListView, TemplateView
 
 from accounts.access import advisor_required, platform_admin_required
 from accounts.models import AuditEvent, User
-from applications.services import occupied, with_capacity
-from labs.models import AdvisorProfile, Lab
+from applications.models import Application, ApplicationEvent
+from applications.services import active_for, confirmed_match_id, occupied, visible_to, with_capacity
+from labs.artwork import default_avatar
+from labs.directory import public_departments
+from labs.forms import AvatarForm
+from labs.models import AdvisorProfile, Lab, public_owners
 from .forms import OpportunityForm, SearchForm, TakedownForm
 from .form_field_forms import FormFieldForm
 from .models import FormField, Opportunity
@@ -23,7 +28,15 @@ class HomeView(TemplateView):
     template_name = "home.html"
 
     def get_context_data(self, **kwargs):
-        return super().get_context_data(announcements=Opportunity.objects.public().open().with_byline()[:6], **kwargs)
+        public = Opportunity.objects.public()
+        return super().get_context_data(
+            announcements=public.open().with_byline()[:6],
+            advisor_count=AdvisorProfile.objects.filter(**public_owners()).count(),
+            lab_count=Lab.objects.filter(**public_owners("members")).distinct().count(),
+            department_count=public_departments().count(),
+            announcement_count=public.count(),
+            **kwargs,
+        )
 
 
 class OpportunityList(ListView):
@@ -66,12 +79,10 @@ class OpportunityDetail(DetailView):
         context["remaining"] = self.object.slots - occupied(self.object)
         user = self.request.user
         if user.is_authenticated and user.is_active and user.role == User.Role.STUDENT:
-            from applications.models import Application
-            context["existing_application"] = Application.objects.filter(
-                student=user,
-                opportunity=self.object,
-                status__in=Application.ACTIVE_STATUSES,
-            ).first()
+            existing = active_for(user, self.object).first()
+            context["existing_application"] = existing
+            if not existing or existing.status == Application.Status.DRAFT:
+                context["match_id"] = confirmed_match_id(user.pk)
         return context
 
 
@@ -85,8 +96,27 @@ def locked_advisor(request):
 @require_safe
 @advisor_required
 def workspace(request):
+    owned = Opportunity.objects.filter(owner=request.user)
+    applications = visible_to(request.user)
+    events = ApplicationEvent.objects.filter(
+        recipient=request.user, application__in=applications, actor_id=F("application__student_id"),
+    ).exclude(to_status=Application.Status.DRAFT).select_related(
+        "application__opportunity", "actor",
+    ).order_by("-created_at", "-pk")[:5]
+    archived = list(owned.filter(status=Opportunity.Status.ARCHIVED).order_by("-updated_at", "-pk")[:3])
+    reasons = dict(AuditEvent.objects.filter(
+        action=AuditEvent.Action.OPPORTUNITY_TAKEDOWN, target__in=[f"opportunity:{o.pk}" for o in archived],
+    ).values_list("target", "changes"))
+    for item in archived:
+        item.reason = reasons.get(f"opportunity:{item.pk}", {}).get("reason", "")
+    profile = getattr(request.user, "advisor_profile", None)
     return render(request, "opportunities/manage.html", {
-        "page_obj": Paginator(with_capacity(Opportunity.objects.filter(owner=request.user))
+        "profile": profile,
+        "avatar_form": AvatarForm(initial={"avatar_id": profile.avatar_id or "auto"}) if profile else None,
+        "automatic_avatar": default_avatar(profile) if profile else None,
+        "notices": events, "archived": archived,
+        "pending_count": applications.filter(status=Application.Status.SUBMITTED).count(),
+        "page_obj": Paginator(with_capacity(owned)
                               .select_related("lab").order_by("-updated_at", "-pk"), 20)
             .get_page(request.GET.get("page")),
     })
@@ -107,10 +137,11 @@ def preview(request, pk):
 @advisor_required
 def form_field_list(request, pk):
     item = get_object_or_404(Opportunity.objects.filter(owner=request.user), pk=pk)
-    fields = item.form_fields.all()
+    fields = list(item.form_fields.all())
     return render(request, "opportunities/form_fields.html", {
         "item": item,
         "fields": fields,
+        "order": ",".join(str(f.pk) for f in fields),
         "can_edit": item.status in [Opportunity.Status.DRAFT, Opportunity.Status.CLOSED],
     })
 
@@ -129,10 +160,10 @@ def form_field_create(request, pk):
         if item.form_fields.count() >= 20:
             messages.error(request, "每条公告最多配置 20 个申请字段。")
             return redirect("opportunity_form_fields", pk=item.pk)
-        form = FormFieldForm(request.POST or None, initial={"position": item.form_fields.count()})
+        form = FormFieldForm(request.POST if is_post else None, instance=FormField(opportunity=item))
         if is_post and form.is_valid():
             field = form.save(commit=False)
-            field.opportunity = item
+            field.position = item.form_fields.count()
             field.save()
             messages.success(request, "申请字段已添加。")
             return redirect("opportunity_form_fields", pk=item.pk)
@@ -183,9 +214,53 @@ def form_field_delete(request, pk, field_pk):
                 messages.error(request, "该字段已有学生提交的答案，不能删除，以免破坏申请记录。")
                 return redirect("opportunity_form_fields", pk=item.pk)
             field.delete()
+            save_order(item, list(item.form_fields.all()))
             messages.success(request, "申请字段已删除。")
             return redirect("opportunity_form_fields", pk=item.pk)
     return render(request, "opportunities/form_field_delete.html", {"item": item, "field": field})
+
+
+def save_order(item, fields):
+    # Caller holds the opportunity lock. Move out of the target range before
+    # renumbering because MySQL checks uniqueness after each individual row.
+    if any(field.position != index for index, field in enumerate(fields)):
+        item.form_fields.update(position=F("position") + 20)
+        for index, field in enumerate(fields):
+            field.position = index
+        FormField.objects.bulk_update(fields, ["position"])
+
+
+@require_POST
+@advisor_required
+@transaction.atomic
+def reorder_fields(request, pk):
+    owner = locked_advisor(request)
+    item = get_object_or_404(Opportunity.objects.select_for_update(), pk=pk, owner=owner)
+    if item.status not in (Opportunity.Status.DRAFT, Opportunity.Status.CLOSED):
+        messages.error(request, "当前公告的申请表单已锁定，不能调整顺序。")
+        return redirect("opportunity_form_fields", pk=pk)
+    fields = list(item.form_fields.select_for_update())
+    ids = [str(field.pk) for field in fields]
+    move, _, source = request.POST.get("move", "").partition(":")
+    if request.POST.get("order") != ",".join(ids) or source not in ids:
+        messages.error(request, "字段列表已变化，请核对后重新排序。")
+    else:
+        start = ids.index(source)
+        target = request.POST.get("target")
+        if move == "drop" and target in ids:
+            end = ids.index(target)
+        elif move in ("up", "down"):
+            end = start + (1 if move == "down" else -1)
+        else:
+            end = -1
+        if 0 <= end < len(fields):
+            fields.insert(end, fields.pop(start))
+            save_order(item, fields)
+            messages.success(request, f"字段已移至第 {end + 1} 项。")
+            return redirect(reverse("opportunity_form_fields", args=[pk], fragment=f"field-{source}"))
+        else:
+            messages.error(request, "请选择有效的目标位置。")
+    return redirect("opportunity_form_fields", pk=pk)
 
 
 @require_http_methods(["GET", "POST"])

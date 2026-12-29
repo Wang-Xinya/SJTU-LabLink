@@ -11,11 +11,10 @@ class FormFieldForm(forms.ModelForm):
         widget=forms.Textarea(attrs={"rows": 4, "placeholder": "每行填写一个选项"}),
         help_text="仅单选题需要填写，每行一个选项，至少 2 个、最多 20 个。",
     )
-    position = forms.IntegerField(label="显示顺序", min_value=0, max_value=999, initial=0)
 
     class Meta:
         model = FormField
-        fields = ("label", "field_type", "required", "position")
+        fields = ("label", "field_type", "required")
         labels = {
             "label": "字段名称",
             "field_type": "字段类型",
@@ -23,13 +22,24 @@ class FormFieldForm(forms.ModelForm):
         }
         help_texts = {
             "label": "例如：请介绍你的研究经历。",
+            "field_type": "注：每份表单最多设置一个 PDF 附件，例如简历。限 2 MiB、1 至 10 页。",
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.order_fields(["label", "field_type", "required", "position", "options_text"])
         if self.instance and self.instance.pk:
             self.fields["options_text"].initial = "\n".join(self.instance.options or [])
+
+    def clean_field_type(self):
+        kind = self.cleaned_data["field_type"]
+        if kind == FormField.FieldType.PDF and self.instance.opportunity_id:
+            if self.instance.opportunity.form_fields.filter(field_type=kind).exclude(pk=self.instance.pk).exists():
+                raise forms.ValidationError("每份表单最多设置一个 PDF 附件。")
+        elif self.instance.field_type == FormField.FieldType.PDF and self.instance.answers.filter(
+            application__status="draft", pdf__isnull=False,
+        ).exists():
+            raise forms.ValidationError("已有学生在草稿中保存附件，不能更改该字段类型。")
+        return kind
 
     def clean(self):
         cleaned = super().clean()

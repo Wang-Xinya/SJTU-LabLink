@@ -14,6 +14,7 @@ def public_owners(prefix="owner"):
 
 class AdvisorProfile(models.Model):
     owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="advisor_profile")
+    avatar_id = models.PositiveSmallIntegerField("头像编号", null=True, blank=True)
     name = models.CharField("公开姓名", max_length=80)
     title = models.CharField("职称", max_length=80, blank=True)
     department = models.CharField("院系", max_length=120)
@@ -24,6 +25,7 @@ class AdvisorProfile(models.Model):
 
 class Lab(models.Model):
     name = models.CharField("实验室名称", max_length=120)
+    cover_key = models.CharField("封面主题", max_length=32, blank=True, default="")
     department = models.CharField("院系", max_length=120)
     direction = models.CharField("研究方向", max_length=120)
     description = models.TextField("实验室简介", max_length=4000)

@@ -5,17 +5,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}首页{% endblock %} · SJTU LabLink</title>
+  <link rel="icon" href="{% static 'images/mark.svg' %}">
   <link rel="stylesheet" href="{% static 'site.css' %}">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="top"><div class="wrap masthead">
-    <a class="brand" href="{% url 'home' %}"><span class="mark" aria-hidden="true">L</span><span>SJTU LabLink</span></a>
+    <a class="brand" href="{% url 'home' %}"><img src="{% static 'images/mark.svg' %}" alt="" width="34" height="34"><span>SJTU LabLink</span></a>
+    {% with route=request.resolver_match.url_name %}
     <nav aria-label="主导航">
-      <a href="{% url 'opportunity_list' %}">招生公告</a>
-      <a href="{% url 'advisor_list' %}">导师</a>
-      <a href="{% url 'lab_list' %}">实验室</a>
+      <a href="{% url 'home' %}" {% if route == 'home' %}aria-current="page"{% endif %}>首页</a>
+      <a href="{% url 'opportunity_list' %}" {% if route == 'opportunity_list' or route == 'opportunity_detail' %}aria-current="page"{% endif %}>招生公告</a>
+      <a href="{% url 'advisor_list' %}" {% if route == 'advisor_list' or route == 'advisor_detail' %}aria-current="page"{% endif %}>导师</a>
+      <a href="{% url 'lab_list' %}" {% if route == 'lab_list' or route == 'lab_detail' %}aria-current="page"{% endif %}>实验室</a>
     </nav>
+    {% endwith %}
     <div class="account">
     {% if user.is_authenticated %}
       <span class="current-user" aria-label="当前登录用户名">{{ user.get_username }}</span>
@@ -35,7 +39,7 @@
     </div>
   </div></header>
   <main class="wrap" id="main">
-    {% for message in messages %}<div class="notice" role="status">{{ message }}</div>{% endfor %}
+    {% for message in messages %}<div class="notice {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
     {% block content %}{% endblock %}
   </main>
   <footer class="foot"><div class="wrap"><strong>SJTU LabLink</strong><span>本科生科研实验室双选与导师匹配平台 · 课程项目</span></div></footer>

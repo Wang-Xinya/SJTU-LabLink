@@ -1,15 +1,24 @@
 {% extends "base.html" %}
+{% load illustrations %}
 {% block title %}{{ object.title }}{% endblock %}
 {% block content %}
 <p class="eyebrow">{% if preview %}导师工作台 / 私有预览{% else %}<a href="{% url 'opportunity_list' %}">招生公告</a>{% endif %}</p>
 <h1>{{ object.title }}</h1>
-<div class="actions"><span class="badge">{% if preview %}{{ object.get_status_display }}{% elif object.is_open %}招生中{% else %}未开放{% endif %}</span>
-{% with author=object.owner.advisor_profile %}{% if author %}<strong><a href="{% url 'advisor_detail' author.pk %}">{{ author.name }}</a></strong>{% endif %}{% endwith %}
-<a class="muted" href="{% url 'lab_detail' object.lab_id %}">{{ object.lab.name }}</a></div>
+<div class="actions post-author">
+  {% with author=object.owner.advisor_profile %}
+    {% if author %}<a class="person" href="{% url 'advisor_detail' author.pk %}">
+      <img class="avatar" src="{{ author|avatar_url }}" width="44" height="44" alt="">{{ author.name }}
+    </a>{% endif %}
+  {% endwith %}
+  <a class="muted" href="{% url 'lab_detail' object.lab_id %}">{{ object.lab.name }}</a>
+  {% if preview %}<span class="badge state-{{ object.status }}">{{ object.get_status_display }}</span>
+  {% elif object.is_open %}<span class="badge recruiting">招生中</span>
+  {% else %}<span class="badge">未开放</span>{% endif %}
+</div>
 <dl class="facts paper">
-  <div><dt>研究方向</dt><dd>{{ object.direction }}</dd></div>
-  <div><dt>招生名额</dt><dd>{{ object.slots }} 人{% if not preview %} · 剩余 {{ remaining }} 席{% endif %}</dd></div>
-  <div><dt>截止时间（北京时间）</dt><dd>{{ object.deadline|date:"Y-m-d H:i" }}</dd></div>
+  <div><dt>{% include "icon.html" with name="lab" only %}研究方向</dt><dd>{{ object.direction }}</dd></div>
+  <div><dt>{% include "icon.html" with name="users" only %}招生名额</dt><dd>{{ object.slots }} 人{% if not preview %} · 剩余 {{ remaining }} 席{% endif %}</dd></div>
+  <div><dt>{% include "icon.html" with name="date" only %}截止时间（北京时间）</dt><dd>{{ object.deadline|date:"Y-m-d H:i" }}</dd></div>
 </dl>
 <section class="paper detail"><h2>公告说明与招募要求</h2><p class="prose">{{ object.requirements|linebreaksbr }}</p></section>
 {% if preview %}
@@ -35,14 +44,19 @@
   {% if object.is_open %}
     {% if has_application_form %}
       {% if user.is_authenticated and user.role == "student" %}
-        {% if existing_application %}
-          <p>你的申请状态为「{{ existing_application.get_status_display }}」。</p>
+        {% if match_id %}
+          {% include "applications/match_notice.html" %}
+          {% if existing_application %}
+            <a href="{% url 'application_detail' existing_application.pk %}">查看已保存的草稿</a>
+          {% endif %}
+        {% elif existing_application %}
+          <p>你的申请状态为 <span class="badge state-{{ existing_application.status }}">{{ existing_application.get_status_display }}</span></p>
           <a class="button secondary" href="{% url 'application_detail' existing_application.pk %}">查看我的申请</a>
         {% elif remaining <= 0 %}
-          <p>名额已满，暂时无法新建申请。</p>
+          <p>名额已满，暂时无法新建申请</p>
         {% else %}
           <p>请根据导师设置的申请表单填写材料。提交后，申请材料仅对你本人及有权限的相关人员开放。</p>
-          <a class="button" href="{% url 'apply_to_opportunity' object.pk %}">立即申请</a>
+          <a class="button" href="{% url 'apply_to_opportunity' object.pk %}">{% include "icon.html" with name="send" only %}立即申请</a>
         {% endif %}
       {% elif not user.is_authenticated %}
         <p>登录学生账号后即可填写申请表单。</p>

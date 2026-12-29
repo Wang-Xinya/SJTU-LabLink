@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load illustrations %}
 {% block title %}{% if advisor %}申请审核{% else %}我的申请{% endif %}{% endblock %}
 {% block content %}
 {% if advisor %}
@@ -16,7 +17,7 @@
 {% endif %}
 {% if notices and not selected %}
 <details class="paper detail notices">
-  <summary>站内通知 · {{ notices.0.application.opportunity.title }} · {{ notices.0.get_to_status_display }}</summary>
+  <summary>{% include "icon.html" with name="bell" only %}站内通知 · {{ notices.0.application.opportunity.title }} · {{ notices.0.get_to_status_display }}</summary>
   {% for event in notices %}
   <p><span class="muted">{{ event.created_at|date:"m-d H:i" }}</span>
     <a href="{% url 'application_detail' event.application_id %}">{{ event.application.opportunity.title }} #{{ event.application_id }}</a>
@@ -24,17 +25,20 @@
   {% endfor %}
 </details>
 {% endif %}
-<form class="filters" method="get">{{ filters.as_div }}<button class="button" type="submit">筛选</button></form>
+<form class="paper filters" method="get">{{ filters.as_div }}<button class="button" type="submit">{% include "icon.html" with name="filter" only %}筛选</button></form>
 <div class="table-wrap"><table>
 <thead><tr><th>申请 / 招生公告</th><th>{% if advisor %}学生{% else %}导师 / 实验室{% endif %}</th><th>最近更新</th><th>申请状态</th><th>操作</th></tr></thead>
 <tbody>
 {% for item in page_obj %}
 <tr>
-  <td><span class="muted">#{{ item.pk }}</span> {{ item.opportunity.title }}</td>
-  <td>{% if advisor %}{{ item.student.username }}{% else %}{{ item.opportunity.owner.advisor_profile.name|default:"—" }}<br><span class="muted">{{ item.opportunity.lab.name }}</span>{% endif %}</td>
-  <td>{{ item.updated_at|date:"Y-m-d H:i" }}</td>
-  <td><span class="badge state-{{ item.status }}">{{ item.get_status_display }}</span></td>
-  <td><a href="{% url 'application_detail' item.pk %}">{% if advisor %}查看与处理{% else %}查看申请{% endif %}</a></td>
+  <td data-label="申请 / 公告"><div><span class="muted">#{{ item.pk }}</span> {{ item.opportunity.title }}</div></td>
+  <td data-label="{% if advisor %}学生{% else %}导师 / 实验室{% endif %}"><div>{% if advisor %}{{ item.student.username }}{% else %}{% with author=item.opportunity.owner.advisor_profile %}<div class="table-author">
+    {% if author %}<img class="avatar" src="{{ author|avatar_url }}" width="34" height="34" alt="">{% endif %}
+    <div>{{ author.name|default:"—" }}<br><span class="muted">{{ item.opportunity.lab.name }}</span></div>
+  </div>{% endwith %}{% endif %}</div></td>
+  <td data-label="最近更新"><div>{{ item.updated_at|date:"Y-m-d H:i" }}</div></td>
+  <td data-label="申请状态"><div><span class="badge state-{{ item.status }}">{{ item.get_status_display }}</span></div></td>
+  <td data-label="操作"><div><a href="{% url 'application_detail' item.pk %}">{% if advisor %}查看与处理{% else %}查看申请{% endif %}</a></div></td>
 </tr>
 {% empty %}<tr><td colspan="5">暂无符合条件的申请。</td></tr>{% endfor %}
 </tbody></table></div>

@@ -1,0 +1,23 @@
+<section class="paper workspace-notices" aria-labelledby="updates">
+  <div class="heading-row">
+    <h2 id="updates">{% include "icon.html" with name="bell" only %}工作台通知</h2>
+    <a href="{% url 'review_applications' %}?status=submitted">待开始审核 {{ pending_count }} 份 →</a>
+  </div>
+  {% for item in archived %}
+    <div class="update-row">
+      <span class="badge state-archived">管理员下架</span>
+      <div><a href="{% url 'opportunity_preview' item.pk %}">{{ item.title }}</a>
+        {% if item.reason %}<p class="muted">下架原因：{{ item.reason }}</p>{% endif %}
+      </div>
+      <time>{{ item.updated_at|date:"Y-m-d H:i" }}</time>
+    </div>
+  {% endfor %}
+  {% for event in notices %}
+    <div class="update-row">
+      <span class="badge state-{{ event.to_status }}">{% if event.to_status == "submitted" %}新申请{% elif event.to_status == "confirmed" %}确认双选{% elif event.to_status == "cancelled" %}学生取消{% else %}{{ event.get_to_status_display }}{% endif %}</span>
+      <div>{{ event.actor.username }} · <a href="{% url 'application_detail' event.application_id %}">{{ event.application.opportunity.title }} #{{ event.application_id }}</a></div>
+      <time>{{ event.created_at|date:"Y-m-d H:i" }}</time>
+    </div>
+  {% endfor %}
+  {% if not archived and not notices %}<p class="muted">暂无学生申请动态或公告下架通知。</p>{% endif %}
+</section>

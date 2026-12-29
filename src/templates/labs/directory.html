@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load illustrations %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
 <p class="eyebrow">科研团队</p><h1>{{ title }}</h1>
@@ -13,16 +14,33 @@
     </div>
   </nav>
   <div class="directory-results">
-<p class="muted">{{ department|default:"全部学院" }} · 共 {{ paginator.count }} {% if kind == "advisor" %}位导师{% else %}个实验室{% endif %}</p>
-<div class="cards">
-{% for item in object_list %}
-<article class="paper card">
-  <p class="eyebrow">{{ item.department }}</p>
-  <h2>{% if kind == "advisor" %}<a href="{% url 'advisor_detail' item.pk %}">{{ item.name }}</a>{% else %}<a href="{% url 'lab_detail' item.pk %}">{{ item.name }}</a>{% endif %}</h2>
-  <p>{{ item.direction }}</p>
-  {% if item.title %}<p class="muted">{{ item.title }}</p>{% endif %}
-</article>
-{% empty %}<p class="empty">{% if department %}该学院暂无公开资料。<a href="{{ request.path }}">查看全部学院</a>{% else %}暂无公开资料。{% endif %}</p>{% endfor %}
+    <p class="muted">{{ department|default:"全部学院" }} · 共 {{ paginator.count }} {% if kind == "advisor" %}位导师{% else %}个实验室{% endif %}</p>
+    <div class="cards">
+    {% for item in object_list %}
+      {% if kind == "advisor" %}
+      <article class="paper card faculty">
+        <div class="person">
+          <img class="avatar" src="{{ item|avatar_url }}" width="60" height="60" alt="" loading="lazy">
+          <div>
+            <h2><a href="{% url 'advisor_detail' item.pk %}">{{ item.name }}</a></h2>
+            {% if item.title %}<span class="muted">{{ item.title }}</span>{% endif %}
+          </div>
+        </div>
+        <p class="muted">{{ item.department }}</p>
+        <p>{{ item.direction }}</p>
+        {% if item.owner.lab %}<a class="lab-link muted" href="{% url 'lab_detail' item.owner.lab.pk %}">{{ item.owner.lab.name }} →</a>{% endif %}
+      </article>
+      {% else %}
+      <article class="paper card laboratory">
+        <img src="{{ item|lab_cover_url }}" class="cover" alt="" loading="lazy">
+        <div>
+          <p class="eyebrow">{{ item.department }}</p>
+          <h2><a href="{% url 'lab_detail' item.pk %}">{{ item.name }}</a></h2>
+          <p class="muted">{{ item.direction }}</p>
+        </div>
+      </article>
+      {% endif %}
+    {% empty %}<p class="empty">{% if department %}该学院暂无公开资料。<a href="{{ request.path }}">查看全部学院</a>{% else %}暂无公开资料。{% endif %}</p>{% endfor %}
 </div>
 {% include "pagination.html" %}
   </div>

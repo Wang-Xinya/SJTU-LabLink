@@ -5,7 +5,12 @@
 {% include "accounts/nav.html" %}
 <div class="table-wrap"><table><thead><tr><th scope="col">时间（北京时间）</th><th scope="col">操作人</th><th scope="col">事件</th><th scope="col">对象与变更</th></tr></thead><tbody>
 {% for event in page_obj %}
-<tr><td>{{ event.created_at|date:"Y-m-d H:i:s" }}</td><td>{{ event.actor.username|default:"—" }}</td><td>{{ event.get_action_display }}</td><td>{{ event.target|default:"—" }}{% if event.changes %}<br>{{ event.changes }}{% endif %}</td></tr>
+<tr>
+  <td data-label="北京时间"><div>{{ event.created_at|date:"Y-m-d H:i:s" }}</div></td>
+  <td data-label="操作人"><div>{{ event.actor.username|default:"—" }}</div></td>
+  <td data-label="事件"><div>{{ event.get_action_display }}</div></td>
+  <td data-label="对象与变更"><div>{{ event.target|default:"—" }}{% if event.changes %}<br>{{ event.changes }}{% endif %}</div></td>
+</tr>
 {% empty %}<tr><td colspan="4">暂无审计记录。</td></tr>{% endfor %}
 </tbody></table></div>
 {% include "pagination.html" %}

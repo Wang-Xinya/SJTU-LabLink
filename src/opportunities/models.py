@@ -70,6 +70,7 @@ class FormField(models.Model):
         TEXT = "text", "单行文本"
         TEXTAREA = "textarea", "多行文本"
         SINGLE_CHOICE = "single_choice", "单选题"
+        PDF = "pdf", "PDF 附件"
 
     opportunity = models.ForeignKey(Opportunity, on_delete=models.CASCADE, related_name="form_fields")
     label = models.CharField("字段名称", max_length=120)
@@ -82,11 +83,11 @@ class FormField(models.Model):
 
     class Meta:
         ordering = ["position", "pk"]
-        indexes = [models.Index(fields=["opportunity", "position"], name="formfield_order_idx")]
         constraints = [
+            models.UniqueConstraint(fields=["opportunity", "position"], name="unique_form_field_position"),
             models.CheckConstraint(condition=models.Q(position__gte=0), name="form_field_pos_nonneg"),
             models.CheckConstraint(
-                condition=models.Q(field_type__in=["text", "textarea", "single_choice"]),
+                condition=models.Q(field_type__in=["text", "textarea", "single_choice", "pdf"]),
                 name="form_field_valid_type",
             ),
         ]

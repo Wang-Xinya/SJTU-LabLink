@@ -4,13 +4,15 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.shortcuts import redirect, render
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_http_methods, require_POST
 from django.views.generic import DetailView, ListView
 
 from accounts.access import advisor_required
 from accounts.models import User
 from opportunities.models import Opportunity
-from .forms import AdvisorForm, LabForm
+from .directory import public_departments
+from .artwork import DEFAULT_COVER, DEPARTMENT_COVERS, default_cover
+from .forms import AdvisorForm, AvatarForm, LabEditForm
 from .models import AdvisorProfile, Lab, public_owners
 
 
@@ -34,11 +36,7 @@ class DirectoryList(PublicDirectory, ListView):
         return items
 
     def get_context_data(self, **kwargs):
-        # Build both sidebars from the same public data, before filtering or paging.
-        advisors = AdvisorProfile.objects.filter(**public_owners()).values_list("department", flat=True)
-        labs = Lab.objects.filter(**public_owners("members")).values_list("department", flat=True)
-        departments = advisors.exclude(department="").union(labs.exclude(department="")).order_by("department")
-        return super().get_context_data(departments=departments, department=self.department, **kwargs)
+        return super().get_context_data(departments=public_departments(), department=self.department, **kwargs)
 
 
 class AdvisorList(DirectoryList):
@@ -87,7 +85,8 @@ def edit_owned(request, model, form_type, title, destination):
             labs = Lab.objects.select_for_update() if is_post else Lab.objects.all()
             profile = labs.get(pk=owner.lab_id) if owner.lab_id else Lab()
         else:
-            profile = AdvisorProfile.objects.filter(owner=owner).first() or AdvisorProfile(owner=owner)
+            profiles = AdvisorProfile.objects.select_for_update() if is_post else AdvisorProfile.objects.all()
+            profile = profiles.filter(owner=owner).first() or AdvisorProfile(owner=owner)
         form = form_type(request.POST if request.method == "POST" else None, instance=profile)
         if request.method == "POST" and form.is_valid():
             profile = form.save()
@@ -96,7 +95,9 @@ def edit_owned(request, model, form_type, title, destination):
                 owner.save(update_fields=["lab"])
             messages.success(request, "公开资料已保存。")
             return redirect(destination, pk=profile.pk)
-    return render(request, "form.html", {
+    return render(request, "labs/edit_lab.html" if model is Lab else "form.html", {
+        "automatic_cover": default_cover(profile) if model is Lab else None,
+        "cover_lookup": {"departments": DEPARTMENT_COVERS, "fallback": DEFAULT_COVER} if model is Lab else None,
         "form": form, "title": title, "submit_label": "保存并公开",
         "description": (
             "同一实验室的导师均可编辑此页面。保存后公开展示，请只填写允许公开的信息。"
@@ -114,4 +115,19 @@ def edit_advisor(request):
 @require_http_methods(["GET", "POST"])
 @advisor_required
 def edit_lab(request):
-    return edit_owned(request, Lab, LabForm, "编辑实验室主页", "lab_detail")
+    return edit_owned(request, Lab, LabEditForm, "编辑实验室主页", "lab_detail")
+
+
+@require_POST
+@advisor_required
+def edit_avatar(request):
+    form = AvatarForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, "请从头像库中选择头像。")
+        return redirect("workspace")
+    avatar_id = form.cleaned_data["avatar_id"]
+    if not AdvisorProfile.objects.filter(owner=request.user).update(avatar_id=avatar_id):
+        messages.info(request, "请先完善导师主页，再选择头像。")
+        return redirect("advisor_edit")
+    messages.success(request, "已恢复默认头像。" if avatar_id is None else "头像已更新。")
+    return redirect("workspace")

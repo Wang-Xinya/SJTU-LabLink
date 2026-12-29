@@ -1,4 +1,9 @@
+{% with route=request.resolver_match.url_name %}
 <nav class="actions subnav" aria-label="平台管理">
-<a href="{% url 'account_list' %}">账号管理</a><a href="{% url 'advisor_registrations' %}">导师注册审核</a><a href="{% url 'moderation' %}">公告管理</a><a href="{% url 'audit_list' %}">审计记录</a>
-<a href="{% url 'application_audit' %}">申请审计</a>
+  <a href="{% url 'account_list' %}" {% if route == 'account_list' %}aria-current="page"{% endif %}>{% include "icon.html" with name="users" only %}账号管理</a>
+  <a href="{% url 'advisor_registrations' %}" {% if route == 'advisor_registrations' %}aria-current="page"{% endif %}>{% include "icon.html" with name="cap" only %}导师注册审核</a>
+  <a href="{% url 'moderation' %}" {% if route == 'moderation' %}aria-current="page"{% endif %}>{% include "icon.html" with name="note" only %}公告管理</a>
+  <a href="{% url 'audit_list' %}" {% if route == 'audit_list' %}aria-current="page"{% endif %}>{% include "icon.html" with name="shield" only %}审计记录</a>
+  <a href="{% url 'application_audit' %}" {% if route == 'application_audit' %}aria-current="page"{% endif %}>{% include "icon.html" with name="log" only %}申请审计</a>
 </nav>
+{% endwith %}

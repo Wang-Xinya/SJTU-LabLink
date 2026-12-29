@@ -9,7 +9,7 @@
   {% endif %}
   <form class="paper form" method="post">
     {% csrf_token %}
-    {{ form.as_div }}
+    {% block form_fields %}{{ form.as_div }}{% endblock %}
     <button class="button" type="submit">{{ submit_label }}</button>
   </form>
 </section>

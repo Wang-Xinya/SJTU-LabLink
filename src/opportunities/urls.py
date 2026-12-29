@@ -5,6 +5,7 @@ urlpatterns = [
     path("", views.OpportunityList.as_view(), name="opportunity_list"),
     path("<int:pk>/", views.OpportunityDetail.as_view(), name="opportunity_detail"),
     path("mine/<int:pk>/form/", views.form_field_list, name="opportunity_form_fields"),
+    path("mine/<int:pk>/form/reorder/", views.reorder_fields, name="opportunity_form_reorder"),
     path("mine/<int:pk>/form/new/", views.form_field_create, name="opportunity_form_field_create"),
     path("mine/<int:pk>/form/<int:field_pk>/edit/", views.form_field_edit, name="opportunity_form_field_edit"),
     path("mine/<int:pk>/form/<int:field_pk>/delete/", views.form_field_delete, name="opportunity_form_field_delete"),

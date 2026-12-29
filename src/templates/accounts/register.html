@@ -6,8 +6,8 @@
   <p class="eyebrow">账号</p>
   <h1>{% if advisor %}注册导师账号{% else %}注册学生账号{% endif %}</h1>
   <nav class="actions register-options" aria-label="注册类型">
-    <a href="{% url 'register' %}" {% if not advisor %}aria-current="page"{% endif %}>学生注册</a>
-    <a href="{% url 'register_advisor' %}" {% if advisor %}aria-current="page"{% endif %}>导师注册</a>
+    <a href="{% url 'register' %}" {% if not advisor %}aria-current="page"{% endif %}>{% include "icon.html" with name="cap" only %}学生注册</a>
+    <a href="{% url 'register_advisor' %}" {% if advisor %}aria-current="page"{% endif %}>{% include "icon.html" with name="users" only %}导师注册</a>
   </nav>
   {% if submitted %}<div class="success-notice" role="status">导师注册申请已成功提交，等待管理员审核。审核通过后即可登录。</div>{% endif %}
   {% if advisor %}<p class="muted">请填写将公开展示的导师资料，再关联现有实验室或提交新建资料。管理员审核通过后即可登录。</p>{% endif %}
