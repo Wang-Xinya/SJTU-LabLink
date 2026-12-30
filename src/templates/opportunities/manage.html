@@ -28,7 +28,7 @@
 {% for item in page_obj %}
 <tr>
   <td data-label="公告"><div>{{ item.title }}{% if moderator %}<br><strong>{{ item.owner.advisor_profile.name|default:"—" }}</strong><br><span class="muted">{{ item.lab.name }}</span>{% endif %}</div></td>
-  <td data-label="状态"><div><span class="badge state-{% if item.status == 'published' and not item.is_open %}closed{% else %}{{ item.status }}{% endif %}">{{ item.get_status_display }}{% if item.status == "published" and not item.is_open %} · 未开放{% endif %}</span></div></td>
+  <td data-label="状态"><div><span class="badge state-{% if item.status == 'published' and not item.is_open %}closed{% else %}{{ item.status }}{% endif %}">{{ item.get_status_display }}{% if item.status == "published" and not item.is_open %} · 已截止{% endif %}</span></div></td>
   <td data-label="截止时间（北京时间）"><div>{{ item.deadline|date:"Y-m-d H:i" }}</div></td>
   <td data-label="拟接收 / 已确认 / 总名额"><div>{{ item.reserved }} / {{ item.confirmed }} / {{ item.slots }}
     <progress class="capacity" aria-label="拟接收和已确认席位合计" value="{{ item.reserved|add:item.confirmed }}" max="{{ item.slots }}"></progress>

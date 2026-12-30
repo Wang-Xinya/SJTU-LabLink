@@ -13,6 +13,7 @@
   <a class="muted" href="{% url 'lab_detail' object.lab_id %}">{{ object.lab.name }}</a>
   {% if preview %}<span class="badge state-{{ object.status }}">{{ object.get_status_display }}</span>
   {% elif object.is_open %}<span class="badge recruiting">招生中</span>
+  {% elif object.status == "published" %}<span class="badge">已截止</span>
   {% else %}<span class="badge">未开放</span>{% endif %}
 </div>
 <dl class="facts paper">

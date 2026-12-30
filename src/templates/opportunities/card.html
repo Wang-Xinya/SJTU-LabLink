@@ -7,7 +7,9 @@
       <strong><a href="{% url 'advisor_detail' advisor.pk %}">{{ advisor.name }}</a></strong>
       <a class="muted lab-link" href="{% url 'lab_detail' item.lab.pk %}">{{ item.lab.name }}</a>
     </div>
-    {% if item.is_open %}<span class="badge recruiting">招生中</span>{% else %}<span class="badge">未开放</span>{% endif %}
+    {% if item.is_open %}<span class="badge recruiting">招生中</span>
+    {% elif item.status == "published" %}<span class="badge">已截止</span>
+    {% else %}<span class="badge">未开放</span>{% endif %}
   </div>
   {% endwith %}
   <h3><a href="{% url 'opportunity_detail' item.pk %}">{{ item.title }}</a></h3>
